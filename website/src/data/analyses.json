@@ -3,64 +3,90 @@
     "id": "A01",
     "slug": "epoch-distribution",
     "category": "Task design",
-    "title": "Epoch distribution and class balance",
-    "question": "How do serial position, sequence length and trial outcome shape the data available for each relative class?",
-    "summary": "Later classes contribute fewer clean epochs and a smaller share from successful trials, especially in the older-adult cohort.",
-    "motivation": "The capacity-normalized labels change with serial position and individual span. To understand what drives the comparisons, both cohorts were audited for differences in sample composition across the four classes.",
-    "methods": "Cross-tabulate retained clean encoding epochs from both successful and unsuccessful trials by cohort, relative class, absolute sequence length L, serial position k, and outcome. Count items above individual span separately as unclassified where applicable. Compute the percentage of clean epochs in each class that come from successfully completed trials. Participant-level workbooks retain the underlying stratification.",
-    "results": "In the older-adult cohort, C2 contributed 10,304 clean epochs and C4 contributed 2,795. In the young-adult cohort, the corresponding counts were 1,014 and 438. From C1 to C4, the share of clean epochs from successful trials fell from 70.78% to 24.97% in the older-adult cohort and from 84.77% to 68.72% in the young-adult cohort. The heatmaps show that a fixed serial position can appear in multiple classes because spans differ.",
-    "interpretation": "These are differences in epoch availability and outcome composition. The sampling pattern follows from the task rules, individual span and artifact rejection. The high-class imbalance motivates both participant-level pairing and a separate successful-trial restriction.",
-    "conclusion": "Data availability varies substantially by class. The estimates in the later classes rest on fewer epochs, and restricting connectivity inference to successful trials addresses a marked outcome imbalance.",
-    "limitations": "Epoch-based percentages describe the composition of retained epochs. Trial-level success is tabulated separately in the manuscript. Equal contribution to paired inference leaves unequal precision in the underlying participant estimates.",
-    "figures": ["s9", "s10"],
-    "tables": ["table-s1", "table-s2", "table-s3", "table-s4"],
-    "downloads": ["epochs-older", "epochs-young"],
-    "related": ["successful-trials", "sequence-length"],
-    "manuscript": "Methods II.B–D and Table I",
-    "methodAnchor": "cohorts",
-    "keywords": "imbalance distribution outcome counts heatmap capacity L k"
+    "title": "Epoch counts per participant, class and sequence length",
+    "question": "How many encoding epochs were recorded for each participant, relative class and sequence length L?",
+    "summary": "Tables S1 and S2 show participant-level counts; Tables S3 and S4 give the corresponding cohort totals.",
+    "motivation": "The same serial position k can receive different labels for different Corsi spans S. When comparing relative classes, it matters how many observations each participant contributes at each sequence length L.",
+    "methods": "Count all recorded encoding epochs in each participant × sequence length L × relative class cell, before artifact rejection and across trial outcomes. Serial position k is the item number within the sequence. Equation (1) in Methods II.D assigns C1–C4 from k/S, where S is the participant’s Corsi span. Items with k > S are outside C1–C4.",
+    "results": "Across participants, C2 contributed the most classified epochs and C4 the fewest. The older-adult cohort contributed 17,952 epochs in C2 and 5,060 in C4. The young-adult cohort contributed 1,577 in C2 and 570 in C4. The totals cover 44,142 and 4,039 classified epochs, respectively.",
+    "interpretation": "Counts vary across participants, sequence lengths and classes. The distributions follow the task structure and the dependence of class on k/S.",
+    "conclusion": "The participant-level tables make the distribution by L and relative class explicit in both cohorts.",
+    "limitations": "These counts describe the available recordings before preprocessing. They do not measure the number of epochs included in the connectivity analyses or separate the effects of k, L and S.",
+    "figures": [],
+    "tables": [
+      "table-s1",
+      "table-s2",
+      "table-s3",
+      "table-s4"
+    ],
+    "downloads": [],
+    "related": [
+      "successful-trials",
+      "sequence-length"
+    ],
+    "manuscript": "Methods II.B–D and Eq. (1)",
+    "methodAnchor": "capacity",
+    "keywords": "epoch counts participant class sequence length L serial position k Corsi span S"
   },
   {
     "id": "A02",
-    "slug": "successful-trials",
-    "category": "Sensitivity",
-    "title": "Connectivity during successful trials",
-    "question": "Do the class-dependent connectivity results persist when every included trial ends in correct recall?",
-    "summary": "Shannon complexity differences persisted after restricting the analysis to clean epochs from successful trials in both cohorts.",
-    "motivation": "A greater fraction of high-class epochs came from unsuccessfully completed trials. Incorrect recall could be associated with attention lapses or other differences in behavior, making it important to examine the connectivity patterns within successful trials.",
-    "methods": "Restrict the analysis to clean encoding epochs from trials in which the full sequence was reproduced correctly. Compare paired participant-level measures by relative class using the same class rule, bands and regions. The revised main figures use this subset, with a family of 300 Benjamini–Hochberg-adjusted tests per cohort.",
-    "results": "In the older-adult cohort, all Shannon complexity class pairs differed after correction across all five bands and both regions. In the young-adult cohort, differences were present across bands and regions, with some contrasts remaining inconclusive. The authors report more significant contrasts following the restriction than in the earlier mixed-outcome analysis.",
-    "interpretation": "Connectivity differences remain when unsuccessful trials are excluded. The result reduces the plausibility of an explanation based solely on the inclusion of unsuccessful trials. Relative class can still reflect serial position and other correlated aspects of task performance.",
-    "conclusion": "The successful-trial analysis supports an association with relative progression during correct sequence encoding. The revised main results use this analysis.",
-    "limitations": "The earlier mixed-outcome statistical matrices are unavailable in the current repository. The design does not establish the presence of cognitive overload, and restriction to successful trials conditions on performance.",
-    "figures": ["f3", "f4", "f5", "f6"],
-    "tables": [],
-    "downloads": [],
-    "related": ["epoch-distribution", "graph-metrics", "ica-sensitivity"],
-    "manuscript": "Methods II.B, Results III and Figs. 3–6",
-    "methodAnchor": "inference",
-    "keywords": "outcome success Wilcoxon failed correct recall Shannon"
-  },
-  {
-    "id": "A03",
     "slug": "sequence-length",
     "category": "Task design",
     "title": "Sequence length at fixed serial position",
     "question": "At the same serial position and relative class, does absolute sequence length affect Shannon graph complexity?",
     "summary": "No sequence-length contrasts survived FDR correction in the older-adult cohort.",
     "motivation": "Serial position progresses within a sequence and longer sequences are usually encountered later in the task. Comparing lengths at fixed position and relative class probes whether absolute task length or across-task progression alone accounts for the reported pattern.",
-    "methods": "In the older-adult cohort, compare available sequence lengths L within each fixed absolute position k and relative class. Plot mean participant Shannon complexity from clean encoding epochs in frontal and parietal regions for each band. Use paired Wilcoxon signed-rank tests and one Benjamini–Hochberg FDR correction across this analysis.",
+    "methods": "In the older-adult cohort, compare available sequence lengths L within each fixed serial position k and relative class. Plot participant mean Shannon complexity from epochs used in this analysis in frontal and parietal regions for each band. Apply paired Wilcoxon signed-rank tests and one Benjamini–Hochberg FDR correction across this analysis.",
     "results": "Across theta, alpha, low beta, high beta and gamma, Shannon complexity was generally similar across the available lengths within a given position and class. No pairwise contrast remained statistically significant after correction. Longer lengths offered fewer observations and some strata showed more variable distributions.",
     "interpretation": "The analysis found no detectable systematic sequence-length effect in comparable strata of the older-adult cohort. This weakens a simple absolute-length account of the main pattern. Sparse data can still conceal meaningful effects.",
     "conclusion": "Absolute sequence length alone did not account for the observed class pattern within the comparisons available.",
     "limitations": "This control was confined to one cohort and did not fully separate relative class from absolute serial position. Within-sequence fatigue, attention and other order effects remain plausible. The null result does not establish equivalence.",
-    "figures": ["s11", "s12", "s13", "s14", "s15"],
+    "figures": [
+      "s9",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
     "tables": [],
     "downloads": [],
-    "related": ["epoch-distribution", "successful-trials"],
+    "related": [
+      "epoch-distribution",
+      "successful-trials"
+    ],
     "manuscript": "Methods II.D and Discussion IV.C",
     "methodAnchor": "capacity",
     "keywords": "sequence length serial position fatigue task progression confounding L k"
+  },
+  {
+    "id": "A03",
+    "slug": "successful-trials",
+    "category": "Sensitivity",
+    "title": "Connectivity during successful trials",
+    "question": "Do the class-dependent connectivity results persist when every included trial ends in correct recall?",
+    "summary": "Shannon complexity differences persisted when the analysis was restricted to successful trials in both cohorts.",
+    "motivation": "A successful trial requires reproducing the entire sequence in the presented order. Any trial that fails this criterion is unsuccessful. Trial outcome is a property of the response, whereas sequence length L is the number of presented items.",
+    "methods": "Use encoding epochs that passed artifact rejection from trials in which the full sequence was reproduced correctly. Compare paired participant-level measures by relative class using the same class rule, bands and regions. The revised main figures use this subset, with a family of 300 Benjamini–Hochberg-adjusted tests per cohort.",
+    "results": "In Figure 3, all 60 Shannon complexity comparisons survived correction in the older-adult cohort (all adjusted p < 0.01). In Figure 4, C4 differed from C2 and C3 across all five bands and both regions in the young-adult cohort. C1–C3 was not significant in the parietal region in any band. The authors report more significant contrasts after the restriction than in the earlier mixed-outcome analysis.",
+    "interpretation": "Connectivity differences remain when unsuccessful trials are excluded. The result reduces the plausibility of an explanation based solely on the inclusion of unsuccessful trials. Relative class can still reflect serial position and other correlated aspects of task performance.",
+    "conclusion": "The successful-trial analysis supports an association with relative progression during correct sequence encoding. The revised main results use this analysis.",
+    "limitations": "The earlier mixed-outcome matrices are unavailable for a contrast-by-contrast comparison. The design does not establish cognitive overload, and restriction to successful trials conditions on performance.",
+    "figures": [
+      "f3",
+      "f4",
+      "f5",
+      "f6"
+    ],
+    "tables": [],
+    "downloads": [],
+    "related": [
+      "epoch-distribution",
+      "graph-metrics",
+      "ica-sensitivity"
+    ],
+    "manuscript": "Methods II.B, Results III and Figs. 3–6",
+    "methodAnchor": "inference",
+    "keywords": "outcome success Wilcoxon failed correct recall Shannon"
   },
   {
     "id": "A04",
@@ -75,10 +101,20 @@
     "interpretation": "The paired contrasts are specific to each measure, band and region. Parietal node strength was descriptively higher than frontal node strength in the young-adult cohort across bands and classes (S2). Regional strength can depend on electrode coverage and other acquisition differences.",
     "conclusion": "The extra metrics identify band- and region-specific differences that complement the broader Shannon complexity pattern.",
     "limitations": "The matrices show within-cohort contrasts with rounded p and r values. Differences between cohort profiles cannot be attributed to age because the protocols, sensors and samples differ.",
-    "figures": ["s1", "s2", "s3", "s4", "s5", "s6"],
+    "figures": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
     "tables": [],
     "downloads": [],
-    "related": ["weighted-modularity", "successful-trials"],
+    "related": [
+      "weighted-modularity",
+      "successful-trials"
+    ],
     "manuscript": "Methods II.E, Results III, Table III and Figs. 5–6",
     "methodAnchor": "graph",
     "keywords": "node strength characteristic path length weighted clustering shortest path older-adult cohort young-adult cohort"
@@ -96,10 +132,16 @@
     "interpretation": "The data support class-dependent differences in weighted community organization. Changes in edge strengths can also alter Q, so the finding cannot isolate a change in topology from a shift in the underlying strength distribution.",
     "conclusion": "Weighted modularity adds a complementary view of community structure under a fixed regional mask.",
     "limitations": "The results depend on weights, regional masks and sensor montage. They cannot localize source-level networks or identify age-related mechanisms.",
-    "figures": ["s7", "s8"],
+    "figures": [
+      "s7",
+      "s8"
+    ],
     "tables": [],
     "downloads": [],
-    "related": ["graph-metrics", "ica-sensitivity"],
+    "related": [
+      "graph-metrics",
+      "ica-sensitivity"
+    ],
     "manuscript": "Methods II.E and Discussion IV.A/C",
     "methodAnchor": "graph",
     "keywords": "Q Newman Girvan resolution topology community edge weights older-adult cohort young-adult cohort"
@@ -117,10 +159,15 @@
     "interpretation": "The connection ranking in an averaged network is broadly stable under resampling from its own epoch set. The resampled matrices and reference share the same source observations.",
     "conclusion": "The bootstrap supports stability of averaged theta AEC patterns under this resampling procedure.",
     "limitations": "The analysis covers theta in the older-adult cohort. It does not estimate single-epoch accuracy or agreement with longer windows, nor was independent test–retest reliability assessed here.",
-    "figures": ["s16"],
+    "figures": [
+      "s14"
+    ],
     "tables": [],
     "downloads": [],
-    "related": ["ica-sensitivity", "successful-trials"],
+    "related": [
+      "ica-sensitivity",
+      "successful-trials"
+    ],
     "manuscript": "Methods II.C/E and Discussion IV",
     "methodAnchor": "connectivity",
     "keywords": "theta 1 second short window AEC 1000 spearman bootstrap reliability"
@@ -138,10 +185,21 @@
     "interpretation": "The class-dependent effect persisted after removing the components identified by ICLabel, making those components alone an unlikely explanation. The counts quantify automated classifications and removals.",
     "conclusion": "The main Shannon complexity result in the older-adult cohort was robust to this additional ocular and muscular correction pipeline.",
     "limitations": "No independent electrooculogram or electromyogram recordings were available to measure residual contamination. This sensitivity analysis does not guarantee artifact-free EEG and was confined to the older-adult cohort.",
-    "figures": ["s17", "s18"],
-    "tables": ["table-s5", "table-s6"],
-    "downloads": ["ica-contrasts"],
-    "related": ["bootstrap-stability", "successful-trials"],
+    "figures": [
+      "s15",
+      "s16"
+    ],
+    "tables": [
+      "table-s5",
+      "table-s6"
+    ],
+    "downloads": [
+      "ica-contrasts"
+    ],
+    "related": [
+      "bootstrap-stability",
+      "successful-trials"
+    ],
     "manuscript": "Methods II.C/E and Discussion IV",
     "methodAnchor": "preprocessing",
     "keywords": "EEGLAB ICLabel artifacts EOG EMG ocular muscular gamma ICA preprocessing"

@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import PageHead from '../../components/PageHead.astro';
 import Icon from '../../components/Icon.astro';
 import study from '../../data/study.json';
-import { route } from '../../data/figures';
+import { route, science } from '../../data/figures';
 const citation = study.authors.join(', ') + '. ' + study.title + '. Manuscript.';
 ---
 <Site title="Citation and resources" active="resources/">
@@ -20,6 +20,7 @@ const citation = study.authors.join(', ') + '. ' + study.title + '. Manuscript.'
       <section class="reading-section" id="code"><h2>Code and supplementary data</h2>
         <p>The repository provides scripts for preprocessing, span normalization, amplitude envelope correlation, graph metrics, paired statistics and plotting. It also includes aggregate tables and participant-level summaries. The repository links point to the materials and code on the main branch.</p>
         <ul class="resource-list">
+          <li><a href={science('Supplementary-Material.pdf')} download>Download the supplementary PDF</a></li>
           <li><a href={study.repository}>Supplementary-material repository</a></li>
           <li><a href={study.repository + '/tree/' + study.revision + '/materials'}>Figures, tables and workbooks in the repository</a></li>
           <li><a href={study.repository + '/tree/' + study.revision + '/code'}>Analysis scripts in the repository</a></li>

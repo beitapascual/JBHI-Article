@@ -87,21 +87,9 @@
     "s16": {
       "source": "materials/Fig.S16.png",
       "file": "s16.png"
-    },
-    "s17": {
-      "source": "materials/Fig.S17.png",
-      "file": "s17.png"
-    },
-    "s18": {
-      "source": "materials/Fig.S18.png",
-      "file": "s18.png"
     }
   },
   "tables": {
-    "epochs-older": {
-      "source": "materials/Detailed clean epoch counts – Older-adult dataset.xlsx",
-      "file": "epochs-older.xlsx"
-    },
     "table-s1": {
       "source": "materials/Table.S1.csv",
       "file": "table-s1.csv"
@@ -109,10 +97,6 @@
     "table-s2": {
       "source": "materials/Table.S2.csv",
       "file": "table-s2.csv"
-    },
-    "epochs-young": {
-      "source": "materials/Detailed clean epoch counts – Young-adult dataset.xlsx",
-      "file": "epochs-young.xlsx"
     },
     "table-s3": {
       "source": "materials/Table.S3.csv",

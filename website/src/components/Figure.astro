@@ -8,11 +8,10 @@ const label = figureLabel(id);
 const title = label + ' · ' + figure.title;
 const captionId = id + '-caption';
 const kind = id === 'f1' ? 'Timeline of encoding, retention and response.' : id === 'f2' ? 'Side-by-side diagrams compare span-relative and absolute length labels.'
-  : ['s9','s10'].includes(id) ? 'Four heatmaps show clean-epoch counts by sequence length and serial position.'
-  : ['s11','s12','s13','s14','s15'].includes(id) ? 'Paired columns of boxplots show frontal and parietal complexity across lengths.'
-  : id === 's16' ? 'Boxplots and participant dots show bootstrap correlations for four classes.'
-  : id === 's17' ? 'Solid and hatched violins show distributions before and after ICA.'
-  : id === 's18' ? 'Grouped bars compare Wilcoxon effect sizes before and after ICA.'
+  : ['s9','s10','s11','s12','s13'].includes(id) ? 'Paired columns of boxplots show frontal and parietal complexity across lengths.'
+  : id === 's14' ? 'Boxplots and participant dots show bootstrap correlations for four classes.'
+  : id === 's15' ? 'Solid and hatched violins show distributions before and after ICA.'
+  : id === 's16' ? 'Grouped bars compare Wilcoxon effect sizes before and after ICA.'
   : ['f5','f6'].includes(id) ? 'Five panels summarize graph metric distributions by region, band and class.'
   : 'Violin plots and matrices show participant distributions, adjusted p values and effect sizes by band and region.';
 const alt = figure.title + '. ' + kind;

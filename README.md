@@ -4,7 +4,7 @@ An EEG study of how functional connectivity changes with visuospatial working-me
 
 ## [Explore the interactive research website](https://beitapascual.github.io/JBHI-Article/)
 
-Browse the main findings, methods, supplementary analyses, figures and downloadable tables.
+Browse the main findings, methods and supplementary analyses. The [supplementary PDF](materials/Supplementary-Material.pdf) brings the figures, tables and interpretation together.
 
 | Folder | Contents |
 | --- | --- |

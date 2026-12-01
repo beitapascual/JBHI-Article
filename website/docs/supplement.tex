@@ -1,0 +1,113 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,graphicx,float,longtable,pdflscape,caption,amsmath}
+\usepackage[hidelinks]{hyperref}
+\definecolor{classone}{HTML}{CADDBC}
+\definecolor{classtwo}{HTML}{E5EDD8}
+\definecolor{classthree}{HTML}{F8D7AD}
+\definecolor{classfour}{HTML}{EFCDD2}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../../materials/}}
+\newcommand{\site}[2]{\href{https://beitapascual.github.io/JBHI-Article/#1}{#2}}
+\newcommand{\suppfigure}[3]{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{Fig.S#1.png}
+    \caption{#2}
+    \label{#3}
+  \end{figure}
+}
+\newcommand{\metriccaption}{Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The two matrices show adjusted \(p\) and unsigned \(r\), with frontal comparisons below the diagonal and parietal comparisons above it.}
+\newcommand{\lengthcaption}{Rows show serial position \(k=1,\ldots,6\). Frontal panels are on the left and parietal panels on the right. The horizontal axis is sequence length \(L\). Within a panel, the colors identify C1--C4 and the points represent participant means. No contrast survived the FDR correction.}
+
+\title{Supplementary material\\[.55em]\large Dynamic and robust EEG functional connectivity biomarkers of cognitive load across age groups}
+\author{Beatriz Pascual-Roa, Eduardo Santamaría-Vázquez, Diego Marcos-Martínez,\\
+C. Rubén Ruiz-Gálvez, Víctor Martínez-Cagigal and Roberto Hornero}
+\date{}
+
+\begin{document}
+\maketitle
+\noindent The cohorts were analysed separately. This supplement uses the notation of Methods II.B--D and Eq.~(1) of the article. Sequence length \(L\) is the number of items presented in a trial. Serial position \(k\) is the index of the encoded item, from 1 to \(L\). Corsi span \(S\) is the maximum sequence length correctly recalled by the participant. For \(k\le S\), C1--C4 are successive quarters of \(k/S\), with the upper endpoint included in each quarter. Items with \(k>S\) are unclassified. The \site{analyses/}{interactive supplement} provides the tables and individual figures.
+
+\section{Epoch counts per participant, class and sequence length}
+
+Each Corsi item contributes one stimulus-aligned encoding epoch. The counts in Tables~\ref{tab:participant-epochs-1} and~\ref{tab:participant-epochs-2} use all recorded encoding epochs before artifact rejection, across trial outcomes. The source counts were summed over \(k\) and across trial outcomes within each participant, \(L\), and class. Items with \(k>S\) are outside the four classes. A zero indicates no recorded epoch for that cell. Participant identifiers are pseudonyms used within each cohort. Column groups denote \(L\), and the class colors match the figures.
+
+Table~\ref{tab:participant-epochs-1} gives the participant-level counts for the older-adult cohort.
+\input{epoch-table-s1}
+
+\input{epoch-table-s2}
+
+Table~\ref{tab:aggregate-epochs-3} gives the older-adult cohort totals. C2 contributed 17,952 epochs and C4 contributed 5,060.
+\input{epoch-table-s3}
+
+Table~\ref{tab:aggregate-epochs-4} gives the young-adult cohort totals. C2 contributed 1,577 epochs and C4 contributed 570.
+\input{epoch-table-s4}
+
+In both cohorts C2 contributed the most classified epochs and C4 the fewest. The observed counts describe the available recordings before preprocessing. They vary with the structure of the task and the assignment of relative class from \(k/S\).
+
+\section{Connectivity during successful trials}
+A trial was successful when the participant reproduced the entire sequence in its presented order. The revised main analysis uses only epochs from those trials, while retaining the same class assignment, regions, bands and paired comparisons. Among older adults, all 60 Shannon graph complexity (\(C_G\)) contrasts in manuscript Fig.~3 survived FDR correction, with adjusted \(p<0.01\). Among young adults, Fig.~4 shows that C4 differed from C2 and C3 in both regions across all five bands, while the parietal C1--C3 contrast was non-significant in all five bands. The findings therefore persist under the restriction. The authors report more significant contrasts than in the analysis pooling trial outcomes. The original adjusted matrices are unavailable for a pair-by-pair comparison. See \site{analyses/successful-trials/}{the successful-trial analysis and manuscript figures}.
+
+\section{Complementary graph metrics}
+The complementary metrics use the same successful-trial analysis. Bands, regions and relative classes are analysed separately by cohort. In each cohort, 300 paired comparisons form the Benjamini--Hochberg correction family. Figure~\ref{fig:strength-old} shows node strength in the older-adult cohort.
+\suppfigure{1}{Node strength in the older-adult cohort. \metriccaption}{fig:strength-old}
+
+Figure~\ref{fig:strength-young} shows the corresponding young-adult results. In this cohort, the clearest node-strength contrasts involving C4 were in gamma.
+\suppfigure{2}{Node strength in the young-adult cohort. \metriccaption}{fig:strength-young}
+
+In the older-adult cohort, high-beta characteristic path length differed between C4 and the lower classes in both regions (Fig.~\ref{fig:path-old}).
+\suppfigure{3}{Characteristic path length in the older-adult cohort. \metriccaption}{fig:path-old}
+
+Characteristic path length showed fewer differences in the young-adult cohort (Fig.~\ref{fig:path-young}).
+\suppfigure{4}{Characteristic path length in the young-adult cohort. \metriccaption}{fig:path-young}
+
+Figures~\ref{fig:clustering-old} and~\ref{fig:clustering-young} show the clustering coefficient. The clearest young-adult contrasts involving C4 were in gamma.
+\suppfigure{5}{Weighted clustering coefficient in the older-adult cohort. \metriccaption}{fig:clustering-old}
+\suppfigure{6}{Weighted clustering coefficient in the young-adult cohort. \metriccaption}{fig:clustering-young}
+
+Weighted modularity was computed with the same regional masks across classes. The older-adult cohort showed differences involving C4 across bands and regions (Fig.~\ref{fig:modularity-old}). The young-adult cohort also showed differences in multiple conditions (Fig.~\ref{fig:modularity-young}). Differences in edge weights can affect modularity.
+\suppfigure{7}{Weighted modularity in the older-adult cohort. \metriccaption}{fig:modularity-old}
+\suppfigure{8}{Weighted modularity in the young-adult cohort. \metriccaption}{fig:modularity-young}
+
+\section{Sequence length at fixed serial position}
+In the older-adult cohort, participant-level \(C_G\) was compared across the available lengths \(L\) within the same serial position \(k\) and relative class. Comparisons used paired Wilcoxon signed-rank tests and a Benjamini--Hochberg adjustment across this analysis. The theta and alpha results are shown in Figs.~\ref{fig:length-theta} and~\ref{fig:length-alpha}.
+\suppfigure{9}{Shannon graph complexity by \(L\) at fixed \(k\) and class, theta (4--8 Hz). \lengthcaption}{fig:length-theta}
+\suppfigure{10}{Shannon graph complexity by \(L\) at fixed \(k\) and class, alpha (8--13 Hz). \lengthcaption}{fig:length-alpha}
+
+The low-beta, high-beta and gamma results follow in Figs.~\ref{fig:length-lowbeta}--\ref{fig:length-gamma}. Across the five bands, no comparison survived adjustment. The control addresses differences by \(L\) within the available strata. Sparse strata and other factors associated with \(k\) and \(S\) limit the interpretation.
+\suppfigure{11}{Shannon graph complexity by \(L\) at fixed \(k\) and class, low beta (13--20 Hz). \lengthcaption}{fig:length-lowbeta}
+\suppfigure{12}{Shannon graph complexity by \(L\) at fixed \(k\) and class, high beta (20--30 Hz). \lengthcaption}{fig:length-highbeta}
+\suppfigure{13}{Shannon graph complexity by \(L\) at fixed \(k\) and class, gamma (30--60 Hz). \lengthcaption}{fig:length-gamma}
+
+\section{Bootstrap stability of averaged theta connectivity}
+For each participant and class of the older-adult cohort, 1,000 resamples of the original set of epochs were used to generate averaged theta networks. Each was compared with the reference average from that set using Spearman's rank correlation over the 120 unique edges. Figure~\ref{fig:bootstrap} shows that the reported median correlations exceeded 0.7, supporting the resampling stability of the averaged networks.
+\suppfigure{14}{Bootstrap stability of theta-band connectivity in the older-adult cohort. Points represent participant-level median Spearman correlations over 1,000 resamples. Boxes show medians and interquartile ranges.}{fig:bootstrap}
+
+\section{Sensitivity to ocular and muscular artifact correction}
+The older-adult results were repeated using ICA with ICLabel. Ocular and muscular components were removed when the corresponding probability was at least 0.80. Table~\ref{tab:rejection} shows that the participant-level rejection rates were similar under both preprocessing pipelines.
+\begin{table}[H]
+\centering
+\caption{Epoch rejection by class before and after ICA, mean percent $\pm$ sample SD across 60 participants.}
+\label{tab:rejection}
+\input{ica-rejection}
+\end{table}
+
+Table~\ref{tab:ica} summarizes ICLabel classifications and removals. A total of 444 components were removed across 357 of 1,043 recordings (34.2\%).
+\begin{table}[H]
+\centering
+\caption{ICLabel component removals. A recording may contain components in both categories.}
+\label{tab:ica}
+\input{ica-components}
+\end{table}
+
+The class-related \(C_G\) distributions were similar across the two pipelines (Fig.~\ref{fig:ica-distributions}). All 60 class contrasts remained significant after FDR adjustment in both pipelines. Figure~\ref{fig:ica-effects} compares their effect sizes.
+\suppfigure{15}{Participant-level Shannon graph complexity before and after ICA in the older-adult cohort. Rows are frequency bands and columns are frontal and parietal regions. Solid violins represent the original pipeline and hatched violins the ICA-corrected pipeline.}{fig:ica-distributions}
+\suppfigure{16}{Unsigned Wilcoxon effect sizes before and after ICA in the older-adult cohort. Solid bars show the original pipeline and hatched bars the ICA-corrected pipeline. Panels repeat the same pair in both directions.}{fig:ica-effects}
+
+\noindent The \site{analyses/ica-sensitivity/}{ICA sensitivity analysis} provides the complete rejection and component workbooks and the detailed paired contrasts.
+
+\end{document}

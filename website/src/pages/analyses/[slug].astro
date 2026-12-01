@@ -3,6 +3,7 @@ import Site from '../../layouts/Site.astro';
 import Figure from '../../components/Figure.astro';
 import Callout from '../../components/Callout.astro';
 import DataTable from '../../components/DataTable.astro';
+import ParticipantEpochTable from '../../components/ParticipantEpochTable.astro';
 import GraphMetricFormulas from '../../components/GraphMetricFormulas.astro';
 import Icon from '../../components/Icon.astro';
 import ICAExplorer from '../../components/ICAExplorer.astro';
@@ -15,8 +16,7 @@ export function getStaticPaths() {
 const { analysis } = Astro.props;
 const sections = [['question','Scientific question'],['motivation','Motivation'],['method','Methods'],['results','Results'],['interpretation','Interpretation'],['conclusions','Conclusions'],['limitations','Limitations'],['related','Related evidence']];
 const position = analyses.indexOf(analyses.find(item => item.slug === analysis.slug)!);
-const olderFirst = analysis.slug === 'epoch-distribution';
-const ordered = olderFirst ? ['table-s1','table-s2','s9','table-s3','table-s4','s10'] : [...analysis.figures, ...analysis.tables];
+const ordered = [...analysis.figures, ...analysis.tables];
 ---
 <Site title={analysis.title} active="analyses/" description={analysis.question}>
   <header class="page-head">
@@ -46,7 +46,9 @@ const ordered = olderFirst ? ['table-s1','table-s2','s9','table-s3','table-s4','
         {ordered.map(id => id.startsWith('table-') ? (
           <section class="table-block" id={id}>
             <span class="eyebrow">{tableLabel(id)}</span>
-            <DataTable title={tableNotes[id].title} caption={tableNotes[id].caption} heading={tables[id].heading!} rows={tables[id].rows!} />
+            {analysis.slug === 'epoch-distribution' && ['table-s1', 'table-s2'].includes(id)
+              ? <ParticipantEpochTable {...tableNotes[id]} rows={tables[id].rows!} />
+              : <DataTable {...tableNotes[id]} heading={tables[id].heading!} rows={tables[id].rows!} />}
             <div class="asset-actions"><a href={science(tables[id].file)} download><Icon name="download" size={16} /> Download {tables[id].file.split('.').pop()?.toUpperCase()}</a><a href={original(tables[id].source)}>Repository file</a></div>
           </section>
         ) : <Figure {id} />)}
@@ -58,6 +60,7 @@ const ordered = olderFirst ? ['table-s1','table-s2','s9','table-s3','table-s4','
       <section class="reading-section" id="related">
         <h2>Related analyses and resources</h2>
         <ul class="resource-list">
+          <li><a href={science('Supplementary-Material.pdf')} download>Download the supplementary PDF</a></li>
           {analysis.downloads.map(id => <li><a href={science(tables[id].file)} download>{tableNotes[id].title} (XLSX)</a><p>{tableNotes[id].caption}</p><a href={original(tables[id].source)}>Original repository workbook</a></li>)}
           {analysis.related.map(slug => {
             const related = analyses.find(item => item.slug === slug)!;

@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  caption: string;
+  rows: (string | number | null)[][];
+}
+
+const { title, caption, rows } = Astro.props;
+const lengths = [...new Set(rows.map(row => Number(row[1])))].sort((a, b) => a - b);
+const participants = new Map<string, Map<number, (string | number | null)[]>>();
+for (const [participant, length, ...counts] of rows) {
+  const id = String(participant);
+  const byLength = participants.get(id) ?? new Map();
+  byLength.set(Number(length), counts);
+  participants.set(id, byLength);
+}
+const classes = ['C1', 'C2', 'C3', 'C4'];
+---
+<div class="table-scroll epoch-counts" tabindex="0" role="region" aria-label={title}>
+  <table>
+    <caption><strong>{title}</strong><br />{caption}</caption>
+    <colgroup span="1"></colgroup>
+    {lengths.map(() => <colgroup span="4"></colgroup>)}
+    <thead>
+      <tr>
+        <th scope="col" rowspan="2">Participant</th>
+        {lengths.map(length => <th scope="colgroup" colspan="4">L = {length}</th>)}
+      </tr>
+      <tr>
+        {lengths.flatMap(() => classes.map(cls => <th scope="col" data-class={cls}>{cls}</th>))}
+      </tr>
+    </thead>
+    <tbody>
+      {[...participants].map(([participant, byLength]) => (
+        <tr>
+          <th scope="row">{participant}</th>
+          {lengths.flatMap(length => byLength.get(length)!.map((value, index) => (
+            <td data-class={classes[index]}>{value}</td>
+          )))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .epoch-counts { max-height: 36rem; overflow: auto }
+  .epoch-counts table { width: 100%; white-space: nowrap; border-spacing: 0; font-variant-numeric: tabular-nums }
+  th, td { padding: .3rem .6rem; text-align: center; border: 1px solid #fff }
+  thead th { background: #e9f1f0; color: #173c38 }
+  tbody th { background: #f3f6f5; color: #173c38; position: sticky; left: 0 }
+  thead th[rowspan="2"] { position: sticky; left: 0 }
+  [data-class="C1"] { background: #caddbc }
+  [data-class="C2"] { background: #e5edd8 }
+  [data-class="C3"] { background: #f8d7ad }
+  [data-class="C4"] { background: #efcdd2 }
+</style>
