@@ -47,10 +47,10 @@ const classes = ['C1', 'C2', 'C3', 'C4'];
   .epoch-counts table { width: 100%; white-space: nowrap; border-spacing: 0; font-variant-numeric: tabular-nums }
   th, td { padding: .3rem .6rem; text-align: center; border: 1px solid #fff }
   thead th { background: #e9f1f0; color: #173c38 }
-  tbody th { background: #f3f6f5; color: #173c38; position: sticky; left: 0 }
-  thead th[rowspan="2"] { position: sticky; left: 0 }
-  [data-class="C1"] { background: #caddbc }
-  [data-class="C2"] { background: #e5edd8 }
-  [data-class="C3"] { background: #f8d7ad }
-  [data-class="C4"] { background: #efcdd2 }
+  tbody th { background: #f3f6f5; color: #173c38; position: sticky; left: 0; z-index: 1 }
+  thead th[rowspan="2"] { position: sticky; left: 0; z-index: 1 }
+  .epoch-counts [data-class="C1"] { background: #caddbc }
+  .epoch-counts [data-class="C2"] { background: #e5edd8 }
+  .epoch-counts [data-class="C3"] { background: #f8d7ad }
+  .epoch-counts [data-class="C4"] { background: #efcdd2 }
 </style>
