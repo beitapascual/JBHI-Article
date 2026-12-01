@@ -10,6 +10,7 @@ from openpyxl import load_workbook
 
 MATERIALS = Path(__file__).resolve().parents[2] / "materials"
 COHORTS = ("older-adult", "young-adult")
+CLASS_COLORS = ("one", "two", "three", "four")
 
 
 def read_table(number):
@@ -22,7 +23,6 @@ def participant_table(number):
     for participant, length, *counts in read_table(number):
         cells[participant][int(length)] = [int(value) for value in counts]
     lengths = sorted({length for row in cells.values() for length in row})
-    classes = ("one", "two", "three", "four")
     columns = r"@{}l" + "|" + ("rrrr|" * len(lengths)).removesuffix("|") + r"@{}"
     header = "Participant & " + " & ".join(
         rf"\multicolumn{{4}}{{c{'|' if length != lengths[-1] else ''}}}{{$L={length}$}}"
@@ -31,7 +31,7 @@ def participant_table(number):
     class_header = " & " + " & ".join(
         rf"\cellcolor{{class{color}}}\shortstack{{\scriptsize Class\\{index}}}"
         for _ in lengths
-        for index, color in enumerate(classes, 1)
+        for index, color in enumerate(CLASS_COLORS, 1)
     ) + r" \\"
     cohort = COHORTS[number - 1]
     chunks = [
@@ -54,7 +54,7 @@ def participant_table(number):
         values = [
             rf"\cellcolor{{class{color}}}{count}"
             for length in lengths
-            for color, count in zip(classes, observations[length], strict=True)
+            for color, count in zip(CLASS_COLORS, observations[length], strict=True)
         ]
         chunks.append(" & ".join([participant, *values]) + r" \\")
     chunks.extend([r"\end{longtable}", r"\endgroup", r"\end{landscape}"])
@@ -63,6 +63,7 @@ def participant_table(number):
 
 def summary_table(number):
     cohort = COHORTS[number - 3]
+    class_columns = "".join(rf">{{\columncolor{{class{color}}}}}r" for color in CLASS_COLORS)
     rows = []
     for length, *counts in read_table(number):
         if length == "Total":
@@ -74,7 +75,7 @@ def summary_table(number):
         r"\centering",
         rf"\caption{{Epoch counts by class and sequence length in the {cohort} cohort, summed across participants.}}",
         rf"\label{{tab:aggregate-epochs-{number}}}",
-        r"\begin{tabular}{rrrrrr}",
+        rf"\begin{{tabular}}{{r{class_columns}r}}",
         r"\toprule",
         r"$L$ & Class 1 & Class 2 & Class 3 & Class 4 & Total \\",
         r"\midrule",

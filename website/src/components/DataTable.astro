@@ -1,15 +1,17 @@
 ---
-const { title, caption, heading, rows } = Astro.props as {
+const { title, caption, heading, rows, highlightClasses = false } = Astro.props as {
   title: string;
   caption?: string;
   heading: string[];
   rows: (number | string | null)[][];
+  highlightClasses?: boolean;
 };
+const classes = highlightClasses ? heading.map(label => label.match(/^Class ([1-4])$/)?.[1]) : [];
 ---
 <div class="table-scroll" tabindex="0" role="region" aria-label={title}>
   <table>
     <caption>{title}{caption && <span>{caption}</span>}</caption>
-    <thead><tr>{heading.map((value) => <th scope="col">{value}</th>)}</tr></thead>
-    <tbody>{rows.map(([rowTitle,...cells]) => <tr><th scope="row">{rowTitle}</th>{cells.map(cell => <td>{cell ?? '—'}</td>)}</tr>)}</tbody>
+    <thead><tr>{heading.map((value, index) => <th scope="col" data-class={classes[index]}>{value}</th>)}</tr></thead>
+    <tbody>{rows.map(([rowTitle,...cells]) => <tr><th scope="row">{rowTitle}</th>{cells.map((cell, index) => <td data-class={classes[index + 1]}>{cell ?? '—'}</td>)}</tr>)}</tbody>
   </table>
 </div>

@@ -48,7 +48,7 @@ const ordered = [...analysis.figures, ...analysis.tables];
             <span class="eyebrow">{tableLabel(id)}</span>
             {analysis.slug === 'epoch-distribution' && ['table-s1', 'table-s2'].includes(id)
               ? <ParticipantEpochTable {...tableNotes[id]} rows={tables[id].rows!} />
-              : <DataTable {...tableNotes[id]} heading={tables[id].heading!} rows={tables[id].rows!} />}
+              : <DataTable {...tableNotes[id]} heading={tables[id].heading!} rows={tables[id].rows!} highlightClasses={analysis.slug === 'epoch-distribution'} />}
             <div class="asset-actions"><a href={science(tables[id].file)} download><Icon name="download" size={16} /> Download {tables[id].file.split('.').pop()?.toUpperCase()}</a><a href={original(tables[id].source)}>Repository file</a></div>
           </section>
         ) : <Figure {id} />)}

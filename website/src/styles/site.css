@@ -179,6 +179,10 @@ tbody th { font-weight: 600; }
 tbody td { white-space: nowrap; }
 tbody tr:nth-child(even) { background: #f9fbf8; }
 tbody tr:last-child > * { border-bottom: 0; }
+.table-scroll [data-class="1"] { background: #caddbc; }
+.table-scroll [data-class="2"] { background: #e5edd8; }
+.table-scroll [data-class="3"] { background: #f8d7ad; }
+.table-scroll [data-class="4"] { background: #efcdd2; }
 .resource-list, .bullets { padding-left: 1.2rem; margin-block: .65rem 1rem; }
 .bullets li + li, .resource-list li + li { margin-top: .6rem; }
 .resource-list p { color: var(--muted); }
