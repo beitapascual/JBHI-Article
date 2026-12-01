@@ -43,6 +43,9 @@ const ordered = [...analysis.figures, ...analysis.tables];
       </section>
       <section class="reading-section" id="results">
         <h2>Results</h2><p>{analysis.results}</p>
+        {analysis.slug === 'sequence-length' && (
+          <div class="asset-actions"><a href={science('Fig.S11-S15-300dpi.zip')} download><Icon name="download" size={16} /> Download five 300 dpi PNGs for LaTeX</a></div>
+        )}
         {ordered.map(id => id.startsWith('table-') ? (
           <section class="table-block" id={id}>
             <span class="eyebrow">{tableLabel(id)}</span>

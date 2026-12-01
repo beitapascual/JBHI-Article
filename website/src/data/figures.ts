@@ -55,7 +55,7 @@ for (const [index, metric] of ['Node strength', 'Characteristic path length', 'C
 for (const [index, band] of bands.entries()) {
   figures['s' + (index + 9)] = {
     title: 'Fixed-position sequence-length analysis · ' + band + ' · Older-adult cohort',
-    caption: 'Shannon graph complexity (Cᴳ) for the older-adult cohort in ' + band + ' by absolute sequence length L, within fixed serial position k and relative class. Rows show serial position k = 1–6. Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini–Hochberg FDR correction across the analysis (adjusted p ≥ 0.05). ' + colors
+    caption: 'Shannon graph complexity (C_G) for the older-adult cohort in ' + band + ' by absolute sequence length L, within fixed serial position k and relative class. Rows show serial position k = 1–6. Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini–Hochberg FDR correction across the analysis (adjusted p ≥ 0.05). ' + colors
   };
 }
 

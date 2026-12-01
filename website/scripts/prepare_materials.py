@@ -3,6 +3,7 @@ import csv
 import json
 from pathlib import Path
 from shutil import copyfile
+from zipfile import ZipFile
 
 from openpyxl import load_workbook
 from PIL import Image
@@ -83,6 +84,11 @@ def main():
         "tables": {key: prepare_table(key, value) for key, value in SOURCES["tables"].items()},
         "ica-effects": ica_effects(),
     }
+    # The LaTeX project uses the original numbering for these five panels.
+    with ZipFile(OUTPUT / "Fig.S11-S15-300dpi.zip", "w") as archive:
+        for published_number in range(9, 14):
+            figure = SOURCES["figures"][f"s{published_number}"]
+            archive.write(source_path(figure), f"Fig.S{published_number + 2}.png")
     for name, contents in generated.items():
         (DATA / f"{name}.json").write_text(
             json.dumps(contents, ensure_ascii=False, indent=2) + "\n",

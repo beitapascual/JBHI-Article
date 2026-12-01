@@ -21,7 +21,7 @@
   \end{figure}
 }
 \newcommand{\metriccaption}{Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The two matrices show adjusted \(p\) and unsigned \(r\), with frontal comparisons below the diagonal and parietal comparisons above it.}
-\newcommand{\lengthcaption}{Rows show serial position \(k=1,\ldots,6\). Frontal panels are on the left and parietal panels on the right. The horizontal axis is sequence length \(L\). Within a panel, the colors identify Class 1--Class 4 and the points represent participant means. No contrast survived the FDR correction.}
+\newcommand{\lengthcaption}[1]{Shannon graph complexity (\(C_G\)) for the older-adult cohort in #1 by absolute sequence length \(L\), within fixed serial position \(k\) and relative class. Rows show serial position \(k=1\text{--}6\). Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini--Hochberg FDR correction across the analysis (adjusted \(p\geq 0.05\)). Class 1 is green, Class 2 pale green, Class 3 orange and Class 4 pink. Class 1--Class 4 denote successive quarters of each participant's estimated span.}
 
 \title{Supplementary material\\[.55em]\large Dynamic and robust EEG functional connectivity biomarkers of cognitive load across age groups}
 \author{Beatriz Pascual-Roa, Eduardo Santamaría-Vázquez, Diego Marcos-Martínez,\\
@@ -75,13 +75,13 @@ Weighted modularity was computed with the same regional masks across classes. Th
 
 \section{Sequence length at fixed serial position}
 In the older-adult cohort, participant-level \(C_G\) was compared across the available lengths \(L\) within the same serial position \(k\) and relative class. Comparisons used paired Wilcoxon signed-rank tests and a Benjamini--Hochberg adjustment across this analysis. The theta and alpha results are shown in Figs.~\ref{fig:length-theta} and~\ref{fig:length-alpha}.
-\suppfigure{9}{Shannon graph complexity by \(L\) at fixed \(k\) and class, theta (4--8 Hz). \lengthcaption}{fig:length-theta}
-\suppfigure{10}{Shannon graph complexity by \(L\) at fixed \(k\) and class, alpha (8--13 Hz). \lengthcaption}{fig:length-alpha}
+\suppfigure{9}{\lengthcaption{theta (4--8 Hz)}}{fig:length-theta}
+\suppfigure{10}{\lengthcaption{alpha (8--13 Hz)}}{fig:length-alpha}
 
 The low-beta, high-beta and gamma results follow in Figs.~\ref{fig:length-lowbeta}--\ref{fig:length-gamma}. Across the five bands, no comparison survived adjustment. The control addresses differences by \(L\) within the available strata. Sparse strata and other factors associated with \(k\) and \(S\) limit the interpretation.
-\suppfigure{11}{Shannon graph complexity by \(L\) at fixed \(k\) and class, low beta (13--20 Hz). \lengthcaption}{fig:length-lowbeta}
-\suppfigure{12}{Shannon graph complexity by \(L\) at fixed \(k\) and class, high beta (20--30 Hz). \lengthcaption}{fig:length-highbeta}
-\suppfigure{13}{Shannon graph complexity by \(L\) at fixed \(k\) and class, gamma (30--60 Hz). \lengthcaption}{fig:length-gamma}
+\suppfigure{11}{\lengthcaption{low beta (13--20 Hz)}}{fig:length-lowbeta}
+\suppfigure{12}{\lengthcaption{high beta (20--30 Hz)}}{fig:length-highbeta}
+\suppfigure{13}{\lengthcaption{gamma (30--60 Hz)}}{fig:length-gamma}
 
 \section{Bootstrap stability of averaged theta connectivity}
 For each participant and class of the older-adult cohort, 1,000 resamples of the original set of epochs were used to generate averaged theta networks. Each was compared with the reference average from that set using Spearman's rank correlation over the 120 unique edges. Figure~\ref{fig:bootstrap} shows that the reported median correlations exceeded 0.7, supporting the resampling stability of the averaged networks.
