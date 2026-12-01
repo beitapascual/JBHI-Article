@@ -21,7 +21,7 @@
   \end{figure}
 }
 \newcommand{\metriccaption}{Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The two matrices show adjusted \(p\) and unsigned \(r\), with frontal comparisons below the diagonal and parietal comparisons above it.}
-\newcommand{\lengthcaption}{Rows show serial position \(k=1,\ldots,6\). Frontal panels are on the left and parietal panels on the right. The horizontal axis is sequence length \(L\). Within a panel, the colors identify C1--C4 and the points represent participant means. No contrast survived the FDR correction.}
+\newcommand{\lengthcaption}{Rows show serial position \(k=1,\ldots,6\). Frontal panels are on the left and parietal panels on the right. The horizontal axis is sequence length \(L\). Within a panel, the colors identify Class 1--Class 4 and the points represent participant means. No contrast survived the FDR correction.}
 
 \title{Supplementary material\\[.55em]\large Dynamic and robust EEG functional connectivity biomarkers of cognitive load across age groups}
 \author{Beatriz Pascual-Roa, Eduardo Santamaría-Vázquez, Diego Marcos-Martínez,\\
@@ -30,7 +30,7 @@ C. Rubén Ruiz-Gálvez, Víctor Martínez-Cagigal and Roberto Hornero}
 
 \begin{document}
 \maketitle
-\noindent The cohorts were analysed separately. This supplement uses the notation of Methods II.B--D and Eq.~(1) of the article. Sequence length \(L\) is the number of items presented in a trial. Serial position \(k\) is the index of the encoded item, from 1 to \(L\). Corsi span \(S\) is the maximum sequence length correctly recalled by the participant. For \(k\le S\), C1--C4 are successive quarters of \(k/S\), with the upper endpoint included in each quarter. Items with \(k>S\) are unclassified. The \site{analyses/}{interactive supplement} provides the tables and individual figures.
+\noindent The cohorts were analysed separately. This supplement uses the notation of Methods II.B--D and Eq.~(1) of the article. Sequence length \(L\) is the number of items presented in a trial. Serial position \(k\) is the index of the encoded item, from 1 to \(L\). Corsi span \(S\) is the maximum sequence length correctly recalled by the participant. For \(k\le S\), Class 1--Class 4 are successive quarters of \(k/S\), with the upper endpoint included in each quarter. Items with \(k>S\) are unclassified. The \site{analyses/}{interactive supplement} provides the tables and individual figures.
 
 \section{Epoch counts per participant, class and sequence length}
 
@@ -41,35 +41,35 @@ Table~\ref{tab:participant-epochs-1} gives the participant-level counts for the 
 
 \input{epoch-table-s2}
 
-Table~\ref{tab:aggregate-epochs-3} gives the older-adult cohort totals. C2 contributed 17,952 epochs and C4 contributed 5,060.
+Table~\ref{tab:aggregate-epochs-3} gives the older-adult cohort totals. Class 2 contributed 17,952 epochs and Class 4 contributed 5,060.
 \input{epoch-table-s3}
 
-Table~\ref{tab:aggregate-epochs-4} gives the young-adult cohort totals. C2 contributed 1,577 epochs and C4 contributed 570.
+Table~\ref{tab:aggregate-epochs-4} gives the young-adult cohort totals. Class 2 contributed 1,577 epochs and Class 4 contributed 570.
 \input{epoch-table-s4}
 
-In both cohorts C2 contributed the most classified epochs and C4 the fewest. The observed counts describe the available recordings before preprocessing. They vary with the structure of the task and the assignment of relative class from \(k/S\).
+In both cohorts Class 2 contributed the most classified epochs and Class 4 the fewest. The observed counts describe the available recordings before preprocessing. They vary with the structure of the task and the assignment of relative class from \(k/S\).
 
 \section{Connectivity during successful trials}
-A trial was successful when the participant reproduced the entire sequence in its presented order. The revised main analysis uses only epochs from those trials, while retaining the same class assignment, regions, bands and paired comparisons. Among older adults, all 60 Shannon graph complexity (\(C_G\)) contrasts in manuscript Fig.~3 survived FDR correction, with adjusted \(p<0.01\). Among young adults, Fig.~4 shows that C4 differed from C2 and C3 in both regions across all five bands, while the parietal C1--C3 contrast was non-significant in all five bands. The findings therefore persist under the restriction. The authors report more significant contrasts than in the analysis pooling trial outcomes. The original adjusted matrices are unavailable for a pair-by-pair comparison. See \site{analyses/successful-trials/}{the successful-trial analysis and manuscript figures}.
+A trial was successful when the participant reproduced the entire sequence in its presented order. The revised main analysis uses only epochs from those trials, while retaining the same class assignment, regions, bands and paired comparisons. Among older adults, all 60 Shannon graph complexity (\(C_G\)) contrasts in manuscript Fig.~3 survived FDR correction, with adjusted \(p<0.01\). Among young adults, Fig.~4 shows that Class 4 differed from Class 2 and Class 3 in both regions across all five bands, while the parietal Class 1--Class 3 contrast was non-significant in all five bands. The findings therefore persist under the restriction. The authors report more significant contrasts than in the analysis pooling trial outcomes. The original adjusted matrices are unavailable for a pair-by-pair comparison. See \site{analyses/successful-trials/}{the successful-trial analysis and manuscript figures}.
 
 \section{Complementary graph metrics}
 The complementary metrics use the same successful-trial analysis. Bands, regions and relative classes are analysed separately by cohort. In each cohort, 300 paired comparisons form the Benjamini--Hochberg correction family. Figure~\ref{fig:strength-old} shows node strength in the older-adult cohort.
 \suppfigure{1}{Node strength in the older-adult cohort. \metriccaption}{fig:strength-old}
 
-Figure~\ref{fig:strength-young} shows the corresponding young-adult results. In this cohort, the clearest node-strength contrasts involving C4 were in gamma.
+Figure~\ref{fig:strength-young} shows the corresponding young-adult results. In this cohort, the clearest node-strength contrasts involving Class 4 were in gamma.
 \suppfigure{2}{Node strength in the young-adult cohort. \metriccaption}{fig:strength-young}
 
-In the older-adult cohort, high-beta characteristic path length differed between C4 and the lower classes in both regions (Fig.~\ref{fig:path-old}).
+In the older-adult cohort, high-beta characteristic path length differed between Class 4 and the lower classes in both regions (Fig.~\ref{fig:path-old}).
 \suppfigure{3}{Characteristic path length in the older-adult cohort. \metriccaption}{fig:path-old}
 
 Characteristic path length showed fewer differences in the young-adult cohort (Fig.~\ref{fig:path-young}).
 \suppfigure{4}{Characteristic path length in the young-adult cohort. \metriccaption}{fig:path-young}
 
-Figures~\ref{fig:clustering-old} and~\ref{fig:clustering-young} show the clustering coefficient. The clearest young-adult contrasts involving C4 were in gamma.
+Figures~\ref{fig:clustering-old} and~\ref{fig:clustering-young} show the clustering coefficient. The clearest young-adult contrasts involving Class 4 were in gamma.
 \suppfigure{5}{Weighted clustering coefficient in the older-adult cohort. \metriccaption}{fig:clustering-old}
 \suppfigure{6}{Weighted clustering coefficient in the young-adult cohort. \metriccaption}{fig:clustering-young}
 
-Weighted modularity was computed with the same regional masks across classes. The older-adult cohort showed differences involving C4 across bands and regions (Fig.~\ref{fig:modularity-old}). The young-adult cohort also showed differences in multiple conditions (Fig.~\ref{fig:modularity-young}). Differences in edge weights can affect modularity.
+Weighted modularity was computed with the same regional masks across classes. The older-adult cohort showed differences involving Class 4 across bands and regions (Fig.~\ref{fig:modularity-old}). The young-adult cohort also showed differences in multiple conditions (Fig.~\ref{fig:modularity-young}). Differences in edge weights can affect modularity.
 \suppfigure{7}{Weighted modularity in the older-adult cohort. \metriccaption}{fig:modularity-old}
 \suppfigure{8}{Weighted modularity in the young-adult cohort. \metriccaption}{fig:modularity-young}
 

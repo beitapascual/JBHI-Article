@@ -43,7 +43,7 @@
       "title": "Complementary metrics describe different network properties",
       "summary": "Strength, path length, clustering and modularity put the Shannon complexity result in the context of the weighted network.",
       "context": "The manuscript places all five metrics together by frequency, region and relative class. Companion analyses explore the distributions and community organization.",
-      "interpretation": "The summaries show different aspects of connectivity: cumulative strength, weighted routes, local triangles, community organization and edge-weight heterogeneity. Modularity in the older-adult cohort differed between C4 and the three lower classes across bands and regions.",
+      "interpretation": "The summaries show different aspects of connectivity: cumulative strength, weighted routes, local triangles, community organization and edge-weight heterogeneity. Modularity in the older-adult cohort differed between Class 4 and the three lower classes across bands and regions.",
       "scope": "Weighted modularity shares sensitivity to edge strength with Shannon complexity. The connectivity data do not establish the mechanism that produced the patterns.",
       "figures": ["f5", "f6"]
     }

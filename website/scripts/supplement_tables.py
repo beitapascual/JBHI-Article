@@ -29,7 +29,7 @@ def participant_table(number):
         for length in lengths
     ) + r" \\"
     class_header = " & " + " & ".join(
-        rf"\cellcolor{{class{color}}}C{index}"
+        rf"\cellcolor{{class{color}}}\shortstack{{\scriptsize Class\\{index}}}"
         for _ in lengths
         for index, color in enumerate(classes, 1)
     ) + r" \\"
@@ -38,7 +38,7 @@ def participant_table(number):
         r"\begin{landscape}",
         r"\begingroup",
         r"\footnotesize",
-        r"\setlength{\tabcolsep}{0.72mm}",
+        r"\setlength{\tabcolsep}{0.28mm}",
         r"\renewcommand{\arraystretch}{1.1}",
         rf"\begin{{longtable}}{{{columns}}}",
         rf"\caption{{Epoch counts per participant, class and sequence length in the {cohort} cohort.}}"
@@ -76,7 +76,7 @@ def summary_table(number):
         rf"\label{{tab:aggregate-epochs-{number}}}",
         r"\begin{tabular}{rrrrrr}",
         r"\toprule",
-        r"$L$ & C1 & C2 & C3 & C4 & Total \\",
+        r"$L$ & Class 1 & Class 2 & Class 3 & Class 4 & Total \\",
         r"\midrule",
         *rows,
         r"\bottomrule",
@@ -99,7 +99,7 @@ def ica_rejection():
             r"Class & Original pipeline & ICA-corrected pipeline \\", r"\midrule"]
     for label, _, original, corrected in ica_rows(5, 4, 7):
         values = [rf"${value.replace('±', r'\pm')}$" for value in (original, corrected)]
-        rows.append(" & ".join([label.replace("CL", "C"), *values]) + r" \\")
+        rows.append(" & ".join([label, *values]) + r" \\")
     rows.extend([r"\bottomrule", r"\end{tabular}"])
     return "\n".join(rows)
 

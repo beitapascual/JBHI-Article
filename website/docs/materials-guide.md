@@ -10,14 +10,14 @@ The figures, tables and statistical workbooks are stored in [`materials/`](../..
 
 The analysis examines EEG-derived functional connectivity during the **encoding phase** of the Corsi Block-Tapping Test in two independently analyzed cohorts: **60 older adults** and **21 young adults**. Recordings were segmented into **1-s stimulus-aligned epochs**, and connectivity was estimated using pairwise orthogonalized **amplitude envelope correlation (AEC)** in five bands: theta (4–8 Hz), alpha (8–13 Hz), low beta (13–20 Hz), high beta (20–30 Hz), and gamma (30–60 Hz).
 
-Each item at serial position **k** is assigned a *relative cognitive-load (CL) class* according to the participant's estimated Corsi span **S**, using `class = ceil(4k/S)` for `1 ≤ k ≤ S`. Classes C1–C4 represent successive quarters of the participant's estimated capacity, **not independently measured cognitive-load levels or confirmed states of overload**. Items with `k > S` are unclassified. Absolute sequence length is denoted by **L**.
+Each item at serial position **k** is assigned a *relative cognitive-load (CL) class* according to the participant's estimated Corsi span **S**, using `class = ceil(4k/S)` for `1 ≤ k ≤ S`. Classes Class 1–Class 4 represent successive quarters of the participant's estimated capacity, **not independently measured cognitive-load levels or confirmed states of overload**. Items with `k > S` are unclassified. Absolute sequence length is denoted by **L**.
 
 The revised **main functional-connectivity analyses use clean epochs from successfully completed trials only**. The supplementary epoch-count tables include epochs from **both successful and unsuccessful trials** to document the original trial-outcome composition; these should not be mistaken for the sample used in the revised main connectivity contrasts. The supplementary sequence-length, bootstrap, and ICA analyses answer separate methodological questions, described below.
 
 ### How to read the statistical figures
 
 - **F / P**: frontal / parietal EEG regions.
-- **C1–C4**: relative CL classes, ordered from lower to higher relative position within estimated Corsi span.
+- **Class 1–Class 4**: relative CL classes, ordered from lower to higher relative position within estimated Corsi span.
 - **Participant-level analysis**: graph metrics are calculated at the epoch level and summarized within participant, class, frequency band, and region; inferential tests compare paired participants, not individual epochs as independent observations.
 - **Significance**: pairwise comparisons use the Wilcoxon signed-rank test and Benjamini–Hochberg false-discovery-rate (FDR) correction. The revised main analysis defines one family of 300 comparisons per dataset (5 graph metrics × 5 bands × 2 regions × 6 class contrasts), corrected separately for each dataset.
 - **Effect size**: Wilcoxon `r = |z| / sqrt(n)`, where `n` is the number of valid participant pairs. Values above 0.3 and 0.5 are conventionally described as medium and large, respectively.
@@ -42,7 +42,7 @@ These figures complement the main-text Shannon graph complexity results. Each fi
 
 ## Epoch counts per participant, class and sequence length
 
-The tables count recorded encoding epochs before artifact rejection. Sequence length `L` is the number of items presented. Serial position `k` is the item number within the sequence. Corsi span `S` is the maximum sequence length correctly recalled by the participant. Equation (1) in Methods II.D assigns C1–C4 from `k/S`. Items with `k > S` are outside the four classes.
+The tables count recorded encoding epochs before artifact rejection. Sequence length `L` is the number of items presented. Serial position `k` is the item number within the sequence. Corsi span `S` is the maximum sequence length correctly recalled by the participant. Equation (1) in Methods II.D assigns Class 1–Class 4 from `k/S`. Items with `k > S` are outside the four classes.
 
 | Table | Contents |
 | --- | --- |
@@ -51,7 +51,7 @@ The tables count recorded encoding epochs before artifact rejection. Sequence le
 | [Table S3](../../materials/Table.S3.csv) | Cohort totals from Table S1, by `L` and class |
 | [Table S4](../../materials/Table.S4.csv) | Cohort totals from Table S2, by `L` and class |
 
-C2 contributed the most classified epochs and C4 the fewest in both cohorts. The participant tables use available recorded epochs from both trial outcomes and sum over `k`. The [PDF](../../materials/Supplementary-Material.pdf) and [interactive analysis](https://beitapascual.github.io/JBHI-Article/analyses/epoch-distribution/) show the same counts, with classes grouped under each `L`. The counts come from the `Total epochs` column of the cohort workbooks in the [prior repository snapshot](https://github.com/beitapascual/JBHI-Article/tree/b21c316c37e51ea34403fe6a58e442392c6ca911/materials).
+Class 2 contributed the most classified epochs and Class 4 the fewest in both cohorts. The participant tables use available recorded epochs from both trial outcomes and sum over `k`. The [PDF](../../materials/Supplementary-Material.pdf) and [interactive analysis](https://beitapascual.github.io/JBHI-Article/analyses/epoch-distribution/) show the same counts, with classes grouped under each `L`. The counts come from the `Total epochs` column of the cohort workbooks in the [prior repository snapshot](https://github.com/beitapascual/JBHI-Article/tree/b21c316c37e51ea34403fe6a58e442392c6ca911/materials).
 
 ## Sequence-length analysis — Figures S9–S13
 
@@ -91,7 +91,7 @@ For each older participant and CL class, a reference theta-band AEC matrix was f
 
 **File:** [Table.S6.xlsx](../../materials/Table.S6.xlsx)
 
-**Fig. S15 — Shannon graph complexity distributions before and after ICA correction in the older-adult dataset.** Violin plots compare participant-level `C_G` across C1–C4 in the theta, alpha, low-beta, high-beta, and gamma bands (rows) and frontal/parietal regions (columns). **Solid violins** represent the original pipeline; **hatched violins** the ICA-corrected pipeline. White markers denote medians and dark vertical marks the interquartile ranges. Distributions are based on **60 participants** and **successful-trial epochs only**.
+**Fig. S15 — Shannon graph complexity distributions before and after ICA correction in the older-adult dataset.** Violin plots compare participant-level `C_G` across Class 1–Class 4 in the theta, alpha, low-beta, high-beta, and gamma bands (rows) and frontal/parietal regions (columns). **Solid violins** represent the original pipeline; **hatched violins** the ICA-corrected pipeline. White markers denote medians and dark vertical marks the interquartile ranges. Distributions are based on **60 participants** and **successful-trial epochs only**.
 
 **File:** [Fig.S15.png](../../materials/Fig.S15.png)
 
@@ -114,7 +114,7 @@ For each older participant and CL class, a reference theta-band AEC matrix was f
 ## Scope, limitations, and reuse
 
 1. **Independent cohorts, not an age comparison.** The older- and young-adult datasets differ in acquisition configuration, montage, original reference, and task rules. Results should be interpreted as independent evaluations, not direct comparisons of age effects or strict replication.
-2. **Relative CL is a task-derived proxy.** C1–C4 encode progression through a sequence relative to estimated capacity; serial position, sequence length, and performance are not fully disentangled by labeling alone.
+2. **Relative CL is a task-derived proxy.** Class 1–Class 4 encode progression through a sequence relative to estimated capacity; serial position, sequence length, and performance are not fully disentangled by labeling alone.
 3. **Short-window connectivity.** One-second epochs preserve the task's item-level timing, but are short for AEC estimation, particularly in theta. The bootstrap evaluates the stability of *averaged matrices under resampling*, not absolute accuracy or longer-window equivalence.
 4. **Artifact sensitivity.** ICA correction is a sensitivity analysis, not a substitute for independent EOG/EMG recordings or a guarantee of artifact-free data.
 5. **Reuse and restricted data access.** The public scripts and supplementary summaries facilitate inspection and reuse of the analyses, but reproducing analyses that depend on individual EEG signals requires access to restricted data. Such access is subject to ethics-committee review and authorization, as described above.

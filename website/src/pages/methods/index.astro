@@ -26,7 +26,7 @@ const p = methods.pipeline;
           <p>Select an illustrative span S. Each item shows its class from the equation, as in manuscript Table II.</p>
           <div class="selects" data-cap-controls hidden><label>Illustrative Corsi span<select data-span>{Array.from({length:8}, (_,i) => i+2).map(n => <option selected={n===8}>{n}</option>)}</select></label></div>
           <ol class="capacity-grid" aria-label="Class by position" data-classes>
-            {Array.from({length:8},(_,i) => <li data-class={Math.ceil((i+1)/2)}><span>Item {i+1}</span><strong>C{Math.ceil((i+1)/2)}</strong></li>)}
+            {Array.from({length:8},(_,i) => <li data-class={Math.ceil((i+1)/2)}><span>Item {i+1}</span><strong>Class {Math.ceil((i+1)/2)}</strong></li>)}
           </ol>
           <a href={route('analyses/sequence-length/')}>Sequence length at fixed position</a>
         </div>
@@ -57,7 +57,7 @@ const p = methods.pipeline;
         const label = document.createElement('span');
         label.textContent = 'Item ' + position;
         const value = document.createElement('strong');
-        value.textContent = 'C' + category;
+        value.textContent = 'Class ' + category;
         item.append(label, value);
         return item;
       });

@@ -2,7 +2,7 @@
 
 The participant's Corsi Span (S) is the longest correctly recalled sequence,
 using unique trials from all recordings. A clean epoch at serial position k is
-assigned to C1–C4 by ceil(4*k/S), provided 1 <= k <= S.
+assigned to Class 1–Class 4 by ceil(4*k/S), provided 1 <= k <= S.
 
 The span is calculated across the recorded trials. The resulting class labels
 and selected clean-epoch indices are stored for the connectivity analysis.

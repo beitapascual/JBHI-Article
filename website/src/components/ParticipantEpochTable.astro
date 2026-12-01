@@ -14,7 +14,7 @@ for (const [participant, length, ...counts] of rows) {
   byLength.set(Number(length), counts);
   participants.set(id, byLength);
 }
-const classes = ['C1', 'C2', 'C3', 'C4'];
+const classes = [1, 2, 3, 4];
 ---
 <div class="table-scroll epoch-counts" tabindex="0" role="region" aria-label={title}>
   <table>
@@ -27,7 +27,7 @@ const classes = ['C1', 'C2', 'C3', 'C4'];
         {lengths.map(length => <th scope="colgroup" colspan="4">L = {length}</th>)}
       </tr>
       <tr>
-        {lengths.flatMap(() => classes.map(cls => <th scope="col" data-class={cls}>{cls}</th>))}
+        {lengths.flatMap(() => classes.map(cls => <th scope="col" data-class={cls}>Class {cls}</th>))}
       </tr>
     </thead>
     <tbody>
@@ -49,8 +49,8 @@ const classes = ['C1', 'C2', 'C3', 'C4'];
   thead th { background: #e9f1f0; color: #173c38 }
   tbody th { background: #f3f6f5; color: #173c38; position: sticky; left: 0; z-index: 1 }
   thead th[rowspan="2"] { position: sticky; left: 0; z-index: 1 }
-  .epoch-counts [data-class="C1"] { background: #caddbc }
-  .epoch-counts [data-class="C2"] { background: #e5edd8 }
-  .epoch-counts [data-class="C3"] { background: #f8d7ad }
-  .epoch-counts [data-class="C4"] { background: #efcdd2 }
+  .epoch-counts [data-class="1"] { background: #caddbc }
+  .epoch-counts [data-class="2"] { background: #e5edd8 }
+  .epoch-counts [data-class="3"] { background: #f8d7ad }
+  .epoch-counts [data-class="4"] { background: #efcdd2 }
 </style>
