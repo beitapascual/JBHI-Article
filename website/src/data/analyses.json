@@ -66,8 +66,8 @@
     "question": "Do the class-dependent connectivity results persist when every included trial ends in correct recall?",
     "summary": "Shannon complexity differences persisted when the analysis was restricted to successful trials in both cohorts.",
     "motivation": "A successful trial requires reproducing the entire sequence in the presented order. Any trial that fails this criterion is unsuccessful. Trial outcome is a property of the response, whereas sequence length L is the number of presented items.",
-    "methods": "Use encoding epochs that passed artifact rejection from trials in which the full sequence was reproduced correctly. Compare paired participant-level measures by relative class using the same class rule, bands and regions. The revised main figures use this subset, with a family of 300 Benjamini–Hochberg-adjusted tests per cohort.",
-    "results": "In Figure 3, all 60 Shannon complexity comparisons survived correction in the older-adult cohort (all adjusted p < 0.01). In Figure 4, Class 4 differed from Class 2 and Class 3 across all five bands and both regions in the young-adult cohort. Class 1–Class 3 was not significant in the parietal region in any band. The authors report more significant contrasts after the restriction than in the earlier mixed-outcome analysis.",
+    "methods": "Count encoding epochs that passed artifact rejection by cohort, relative class and trial outcome. For connectivity, use the epochs from trials in which the full sequence was reproduced correctly. Compare paired participant-level measures by relative class using the same class rule, bands and regions. The revised main figures use this subset, with a family of 300 Benjamini–Hochberg-adjusted tests per cohort.",
+    "results": "From Class 1 to Class 4, the share of epochs from successful trials fell from 70.78% to 24.97% in the older-adult cohort and from 84.77% to 68.72% in the young-adult cohort (Table S7). In Figure 3, all 60 Shannon complexity comparisons survived correction in the older-adult cohort (all adjusted p < 0.01). In Figure 4, Class 4 differed from Class 2 and Class 3 across all five bands and both regions in the young-adult cohort. Class 1–Class 3 was not significant in the parietal region in any band. The authors report more significant contrasts after the restriction than in the earlier mixed-outcome analysis.",
     "interpretation": "Connectivity differences remain when unsuccessful trials are excluded. The result reduces the plausibility of an explanation based solely on the inclusion of unsuccessful trials. Relative class can still reflect serial position and other correlated aspects of task performance.",
     "conclusion": "The successful-trial analysis supports an association with relative progression during correct sequence encoding. The revised main results use this analysis.",
     "limitations": "The earlier mixed-outcome matrices are unavailable for a contrast-by-contrast comparison. The design does not establish cognitive overload, and restriction to successful trials conditions on performance.",
@@ -77,7 +77,7 @@
       "f5",
       "f6"
     ],
-    "tables": [],
+    "tables": ["table-s7"],
     "downloads": [],
     "related": [
       "epoch-distribution",

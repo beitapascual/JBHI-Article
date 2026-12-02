@@ -117,6 +117,10 @@
     "table-s6": {
       "source": "materials/Table.S6.xlsx",
       "file": "table-s6.xlsx"
+    },
+    "table-s7": {
+      "source": "materials/Table.S7.csv",
+      "file": "table-s7.csv"
     }
   }
 }

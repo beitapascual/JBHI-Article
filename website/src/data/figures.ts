@@ -71,6 +71,7 @@ export const tableNotes: Record<string, { title: string; caption: string }> = {
   'table-s4': { title: 'Epoch counts by class and sequence length · Young-adult cohort', caption: 'Sums across participants in Table S2. Each row is a sequence length L and each column is a relative class.' },
   'table-s5': { title: 'Epoch rejection before and after ICA · Older-adult cohort', caption: 'Older-adult cohort. Rates are rejected epochs divided by initially eligible epochs per participant and class. The table shows unweighted mean ± sample SD across 60 paired participants. The workbook includes all participant-level records.' },
   'table-s6': { title: 'ICLabel ocular and muscular components · Older-adult cohort', caption: 'Records from the older-adult cohort. Eye and Muscle components met the corresponding probability threshold of 0.80. Totals describe classifications and removals. An EEG recording may contain distinct components from both categories. The workbook also includes component-count distributions and individual recording details.' },
+  'table-s7': { title: 'Trial outcome by relative class in both cohorts.', caption: 'Counts include encoding epochs that passed artifact rejection. The percentage is the share of those epochs from successful trials within each cohort and class.' },
   'ica-contrasts': { title: 'Complete ICA contrast statistics', caption: 'Six pairwise contrasts across five frequency bands and both regions. Includes r and adjusted p for each pipeline.' }
 };
 

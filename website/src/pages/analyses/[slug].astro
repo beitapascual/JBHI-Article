@@ -16,7 +16,9 @@ export function getStaticPaths() {
 const { analysis } = Astro.props;
 const sections = [['question','Scientific question'],['motivation','Motivation'],['method','Methods'],['results','Results'],['interpretation','Interpretation'],['conclusions','Conclusions'],['limitations','Limitations'],['related','Related evidence']];
 const position = analyses.indexOf(analyses.find(item => item.slug === analysis.slug)!);
-const ordered = [...analysis.figures, ...analysis.tables];
+const ordered = analysis.slug === 'successful-trials'
+  ? [...analysis.tables, ...analysis.figures]
+  : [...analysis.figures, ...analysis.tables];
 ---
 <Site title={analysis.title} active="analyses/" description={analysis.question}>
   <header class="page-head">
@@ -51,7 +53,7 @@ const ordered = [...analysis.figures, ...analysis.tables];
             <span class="eyebrow">{tableLabel(id)}</span>
             {analysis.slug === 'epoch-distribution' && ['table-s1', 'table-s2'].includes(id)
               ? <ParticipantEpochTable {...tableNotes[id]} rows={tables[id].rows!} />
-              : <DataTable {...tableNotes[id]} heading={tables[id].heading!} rows={tables[id].rows!} highlightClasses={analysis.slug === 'epoch-distribution'} />}
+              : <DataTable {...tableNotes[id]} heading={tables[id].heading!} rows={tables[id].rows!} highlightClasses={analysis.slug === 'epoch-distribution' || id === 'table-s7'} />}
             <div class="asset-actions"><a href={science(tables[id].file)} download><Icon name="download" size={16} /> Download {tables[id].file.split('.').pop()?.toUpperCase()}</a><a href={original(tables[id].source)}>Repository file</a></div>
           </section>
         ) : <Figure {id} />)}

@@ -12,7 +12,7 @@ The analysis examines EEG-derived functional connectivity during the **encoding 
 
 Each item at serial position **k** is assigned a *relative cognitive-load (CL) class* according to the participant's estimated Corsi span **S**, using `class = ceil(4k/S)` for `1 ≤ k ≤ S`. Classes Class 1–Class 4 represent successive quarters of the participant's estimated capacity, **not independently measured cognitive-load levels or confirmed states of overload**. Items with `k > S` are unclassified. Absolute sequence length is denoted by **L**.
 
-The revised **main functional-connectivity analyses use clean epochs from successfully completed trials only**. The supplementary epoch-count tables include epochs from **both successful and unsuccessful trials** to document the original trial-outcome composition; these should not be mistaken for the sample used in the revised main connectivity contrasts. The supplementary sequence-length, bootstrap, and ICA analyses answer separate methodological questions, described below.
+The revised **main functional-connectivity analyses use clean epochs from successfully completed trials only**. Tables S1–S4 count recorded epochs from both trial outcomes before artifact rejection. Table S7 describes trial-outcome composition among epochs that passed artifact rejection. The supplementary sequence-length, bootstrap, and ICA analyses answer separate methodological questions, described below.
 
 ### How to read the statistical figures
 
@@ -98,6 +98,10 @@ For each older participant and CL class, a reference theta-band AEC matrix was f
 **Fig. S16 — Comparison of Shannon graph complexity effect sizes before and after ICA correction in the older-adult dataset.** Paired Wilcoxon `r` values for relative-CL class contrasts under the two pipelines, separately for frontal and parietal regions across five frequency bands. **Solid bars** indicate original preprocessing and **hatched bars** indicate ICA correction; labels above bars show effect-size values. The 60 unique pairwise class contrasts (6 contrasts × 5 bands × 2 regions) remained statistically significant after FDR correction in both pipelines. This supports sensitivity-analysis consistency but does **not** prove that all artifacts were removed.
 
 **File:** [Fig.S16.png](../../materials/Fig.S16.png)
+
+## Table S7 — Trial outcome by relative class in both cohorts
+
+[Table S7](../../materials/Table.S7.csv) reports encoding epochs that passed artifact rejection, grouped by cohort, relative class and trial outcome. The percentage divides epochs from successful trials by the total for that class in the same cohort. A successful trial required reproduction of the entire sequence in the presented order. The counts come from the older- and young-adult trial-outcome tables in the [original supplementary data](https://github.com/beitapascual/JBHI-Article/tree/b21c316c37e51ea34403fe6a58e442392c6ca911/materials). See the [interactive successful-trial analysis](https://beitapascual.github.io/JBHI-Article/analyses/successful-trials/#table-s7).
 
 **Detailed statistical results workbook.** Full paired class comparisons of `C_G` across bands and frontal/parietal regions, including results from both the original and ICA-corrected pipelines; use this spreadsheet for detailed test-by-test values rather than extracting estimates from figure graphics.
 

@@ -87,6 +87,35 @@ def summary_table(number):
 
 
 
+def trial_outcome_table():
+    rows = []
+    previous_cohort = None
+    for cohort, label, total, successful, unsuccessful, percentage in read_table(7):
+        if previous_cohort is not None and cohort != previous_cohort:
+            rows.append(r"\midrule")
+        color = CLASS_COLORS[int(label.split()[-1]) - 1]
+        cells = [cohort if cohort != previous_cohort else "", rf"\cellcolor{{class{color}}}{label}"]
+        cells.extend(f"{int(value):,}" for value in (total, successful, unsuccessful))
+        cells.append(rf"{percentage}\%")
+        rows.append(" & ".join(cells) + r" \\")
+        previous_cohort = cohort
+    return "\n".join([
+        r"\begin{table}[H]",
+        r"\centering",
+        r"\caption{Trial outcome by relative class in both cohorts. Counts include encoding epochs that passed artifact rejection. The percentage is the share of those epochs from successful trials within each cohort and class.}",
+        r"\label{tab:trial-outcome}",
+        r"\small",
+        r"\begin{tabular}{@{}llrrrr@{}}",
+        r"\toprule",
+        r"Cohort & Relative class & Total & Successful & Unsuccessful & Successful (\%) \\",
+        r"\midrule",
+        *rows,
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{table}",
+    ])
+
+
 def ica_rows(number, first, last):
     book = load_workbook(MATERIALS / f"Table.S{number}.xlsx", read_only=True, data_only=True)
     try:
@@ -126,6 +155,7 @@ def main():
     for number in range(1, 5):
         table = participant_table(number) if number <= 2 else summary_table(number)
         (args.output / f"epoch-table-s{number}.tex").write_text(table + "\n", encoding="utf-8")
+    (args.output / "trial-outcome.tex").write_text(trial_outcome_table() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

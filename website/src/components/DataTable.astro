@@ -7,11 +7,19 @@ const { title, caption, heading, rows, highlightClasses = false } = Astro.props 
   highlightClasses?: boolean;
 };
 const classes = highlightClasses ? heading.map(label => label.match(/^Class ([1-4])$/)?.[1]) : [];
+const relativeClassColumn = highlightClasses ? heading.indexOf('Relative class') : -1;
 ---
 <div class="table-scroll" tabindex="0" role="region" aria-label={title}>
   <table>
     <caption>{title}{caption && <span>{caption}</span>}</caption>
     <thead><tr>{heading.map((value, index) => <th scope="col" data-class={classes[index]}>{value}</th>)}</tr></thead>
-    <tbody>{rows.map(([rowTitle,...cells]) => <tr><th scope="row">{rowTitle}</th>{cells.map((cell, index) => <td data-class={classes[index + 1]}>{cell ?? '—'}</td>)}</tr>)}</tbody>
+    <tbody>{rows.map(([rowTitle, ...cells]) => (
+      <tr>
+        <th scope="row">{rowTitle}</th>
+        {cells.map((cell, index) => (
+          <td data-class={index + 1 === relativeClassColumn ? String(cell).match(/^Class ([1-4])$/)?.[1] : classes[index + 1]}>{cell ?? '—'}</td>
+        ))}
+      </tr>
+    ))}</tbody>
   </table>
 </div>

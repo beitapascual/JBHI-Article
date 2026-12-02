@@ -46,9 +46,10 @@ C. Rubén Ruiz-Gálvez, Víctor Martínez-Cagigal and Roberto Hornero}
 \input{epoch-table-s4}
 
 \analysissection{Connectivity during successful trials}{successful-trials}
+\label{sec:successful-trials}
 \paragraph{Question.} Do the relative-class differences in Shannon graph complexity persist when the analysis is restricted to epochs from successful trials? This tests whether the pattern is evident during trials that end in correct recall.
 
-\paragraph{Approach.} A trial was successful when the participant reproduced the entire sequence in the presented order. We used encoding epochs that passed artifact rejection from successful trials and retained the same class assignment, frequency bands, regions and paired participant-level comparisons. The revised main analysis applies Benjamini--Hochberg correction to 300 tests per cohort.
+\paragraph{Approach.} A trial was successful when the participant reproduced the entire sequence in the presented order. Table~\ref{tab:trial-outcome} reports the composition by trial outcome before restricting the analysis to successful trials. We used encoding epochs that passed artifact rejection from successful trials and retained the same class assignment, frequency bands, regions and paired participant-level comparisons. The revised main analysis applies Benjamini--Hochberg correction to 300 tests per cohort.
 
 \paragraph{Results and interpretation.} All 60 Shannon graph complexity (\(C_G\)) contrasts in the older-adult cohort survived correction (adjusted \(p<0.01\), Fig.~\ref{fig:main-shannon-old}). In the young-adult cohort, Class~4 differed from Class~2 and Class~3 in both regions across all five bands. The parietal Class~1--Class~3 contrast showed no significant difference in any band (Fig.~\ref{fig:main-shannon-young}). The class-related pattern therefore persists during successful encoding, and the reported number of significant contrasts increased relative to the analysis pooling both trial outcomes. The class contrasts describe relative demand during successful trials. Figures~\ref{fig:main-overview-old} and~\ref{fig:main-overview-young} show the corresponding overview of all five graph metrics. See the \site{analyses/successful-trials/}{online successful-trial analysis}.
 
@@ -124,5 +125,15 @@ C. Rubén Ruiz-Gálvez, Víctor Martínez-Cagigal and Roberto Hornero}
 \end{table}
 \suppfigure{15}{fig:ica-distributions}
 \suppfigure{16}{fig:ica-effects}
+
+\clearpage
+\analysissection{Trial outcome by relative class}{trial-outcome}
+\paragraph{Question.} How does the proportion of retained encoding epochs from successful trials vary across relative classes?
+
+\paragraph{Approach.} For each cohort and relative class, we pooled encoding epochs that passed artifact rejection and counted them by the outcome of their trial. The percentage divides the count from successful trials by the total for that class in the same cohort.
+
+\paragraph{Results and interpretation.} From Class~1 to Class~4, the share of epochs from successful trials fell from 70.78\% to 24.97\% in the older-adult cohort and from 84.77\% to 68.72\% in the young-adult cohort (Table~\ref{tab:trial-outcome}). Both cohorts therefore had a larger contribution from unsuccessful trials in Class~4 than in Class~1. The connectivity analysis in Section~\ref{sec:successful-trials} evaluates the relative-class pattern after restricting the data to successful trials. See the \site{analyses/successful-trials/\#table-s7}{online table}.
+
+\input{trial-outcome}
 
 \end{document}
