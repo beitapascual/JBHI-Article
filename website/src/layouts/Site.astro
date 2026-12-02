@@ -89,7 +89,8 @@ const nav = [['Overview',''],['Main findings','findings/'],['Supplementary analy
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !viewer.showModal) return;
         event.preventDefault();
         title.textContent = link.dataset.title || 'Figure viewer';
-        caption.textContent = document.getElementById(link.dataset.caption || '')?.textContent?.trim() || '';
+        const sourceCaption = document.getElementById(link.dataset.caption || '');
+        caption.replaceChildren(...Array.from(sourceCaption?.childNodes ?? [], node => node.cloneNode(true)));
         image.alt = link.dataset.alt || '';
         image.src = link.href;
         download.href = link.href;

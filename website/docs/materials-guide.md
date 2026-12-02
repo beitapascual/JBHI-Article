@@ -130,10 +130,11 @@ Please cite the **associated manuscript** when using the analyses. When referrin
 
 ## Rebuild the supplementary PDF
 
-Install the Python dependencies in `website/requirements.txt` and a LaTeX distribution with pdfLaTeX, longtable, pdflscape, and xcolor. From the repository root, run:
+Install the Python dependencies in `website/requirements.txt` and a LaTeX distribution with pdfLaTeX, longtable, pdflscape, needspace, and xcolor. The web and PDF use the same reviewer-response captions in `website/src/data/response-captions.json`. From the repository root, run:
 
 ```sh
 python3 website/scripts/supplement_tables.py /tmp/jbhi-supplement
+python3 website/scripts/supplement_captions.py /tmp/jbhi-supplement
 cd website/docs
 export TEXINPUTS=/tmp/jbhi-supplement:
 pdflatex -halt-on-error -output-directory=/tmp/jbhi-supplement supplement.tex

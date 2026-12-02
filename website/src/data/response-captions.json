@@ -1,0 +1,406 @@
+{
+  "f3": [
+    "Shannon graph complexity across Class 1–Class 4 for successful trials in the older-adult cohort (",
+    {
+      "math": "N=60"
+    },
+    "). Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "f4": [
+    "Shannon graph complexity across Class 1–Class 4 for successful trials in the young-adult cohort (",
+    {
+      "math": "N=21"
+    },
+    "). Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "f5": [
+    "Graph metrics across relative classes in the older-adult dataset: ",
+    {
+      "math": "Q"
+    },
+    ", ",
+    {
+      "math": "CPL_i"
+    },
+    ", ",
+    {
+      "math": "CC_i"
+    },
+    ", ",
+    {
+      "math": "k_i"
+    },
+    ", and ",
+    {
+      "math": "C_G"
+    },
+    ". Each panel shows five frequency bands (",
+    {
+      "math": "\\theta"
+    },
+    ", ",
+    {
+      "math": "\\alpha"
+    },
+    ", L",
+    {
+      "math": "\\beta"
+    },
+    ", H",
+    {
+      "math": "\\beta"
+    },
+    ", ",
+    {
+      "math": "\\gamma"
+    },
+    "), with four boxplot pairs per band (frontal: blue; parietal: purple)."
+  ],
+  "f6": [
+    "Graph metrics across relative classes in the young-adult dataset: ",
+    {
+      "math": "Q"
+    },
+    ", ",
+    {
+      "math": "CPL_i"
+    },
+    ", ",
+    {
+      "math": "CC_i"
+    },
+    ", ",
+    {
+      "math": "k_i"
+    },
+    ", and ",
+    {
+      "math": "C_G"
+    },
+    ". Each panel shows five frequency bands (",
+    {
+      "math": "\\theta"
+    },
+    ", ",
+    {
+      "math": "\\alpha"
+    },
+    ", L",
+    {
+      "math": "\\beta"
+    },
+    ", H",
+    {
+      "math": "\\beta"
+    },
+    ", ",
+    {
+      "math": "\\gamma"
+    },
+    "), with four boxplot pairs per band (frontal: blue; parietal: purple)."
+  ],
+  "s1": [
+    "Node strength across relative classes during successful trials in the older-adult cohort. Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "s2": [
+    "Node strength across relative classes during successful trials in the young-adult cohort. Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "s3": [
+    "Characteristic path length across relative classes during successful trials in the older-adult cohort. Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "s4": [
+    "Characteristic path length across relative classes during successful trials in the young-adult cohort. Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "s5": [
+    "Weighted clustering coefficient across relative classes during successful trials in the older-adult cohort. Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "s6": [
+    "Weighted clustering coefficient across relative classes during successful trials in the young-adult cohort. Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    {
+      "math": "p"
+    },
+    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    {
+      "math": "r"
+    },
+    ". Frontal results are below the diagonal and parietal results above it."
+  ],
+  "s7": [
+    "Analysis of ",
+    {
+      "math": "Q"
+    },
+    " across frequency bands and relative classes in the older-adult dataset. Each row corresponds to a specific frequency band. A: theta (",
+    {
+      "math": "\\theta"
+    },
+    ", 4–8 Hz); B: alpha (",
+    {
+      "math": "\\alpha"
+    },
+    ", 8–13 Hz); C: low beta (L",
+    {
+      "math": "\\beta"
+    },
+    ", 13–20 Hz); D: high beta (H",
+    {
+      "math": "\\beta"
+    },
+    ", 20–30 Hz); and E: gamma (",
+    {
+      "math": "\\gamma"
+    },
+    ", ",
+    {
+      "math": ">"
+    },
+    "30 Hz). For each band, the left panels display violin plots and overlaid boxplots of ",
+    {
+      "math": "Q"
+    },
+    " in the frontal (left plot) and parietal regions (right plot). The violin plots illustrate the distribution shapes for each class, while the central line within the boxplots represents the median ",
+    {
+      "math": "Q"
+    },
+    " value, and the upper and lower lines indicate the interquartile range. The central panel presents matrices of corrected p-values from pairwise statistical comparisons between classes. Each matrix is divided into two triangular regions: the lower-left triangle corresponds to comparisons within the frontal region, and the upper-right triangle corresponds to comparisons within the parietal region. Non-white cells in the matrices indicate statistically significant differences (",
+    {
+      "math": "p < 0.05"
+    },
+    ") between classes. Statistical comparisons were performed using paired Wilcoxon signed-rank tests on participant-level values, with Benjamini–Hochberg FDR correction for multiple comparisons. The rightmost panel shows the corresponding effect size matrices (r-values), allowing interpretation of the magnitude of these differences. Darker shades represent larger effect sizes, with values above 0.5 indicating large effects and values above 0.3 representing medium effects."
+  ],
+  "s8": [
+    "Analysis of ",
+    {
+      "math": "Q"
+    },
+    " across frequency bands and relative classes in the young-adult dataset. Each row corresponds to a specific frequency band. A: theta (",
+    {
+      "math": "\\theta"
+    },
+    ", 4–8 Hz); B: alpha (",
+    {
+      "math": "\\alpha"
+    },
+    ", 8–13 Hz); C: low beta (L",
+    {
+      "math": "\\beta"
+    },
+    ", 13–20 Hz); D: high beta (H",
+    {
+      "math": "\\beta"
+    },
+    ", 20–30 Hz); and E: gamma (",
+    {
+      "math": "\\gamma"
+    },
+    ", ",
+    {
+      "math": ">"
+    },
+    "30 Hz). For each band, the left panels display violin plots and overlaid boxplots of ",
+    {
+      "math": "Q"
+    },
+    " in the frontal (left plot) and parietal regions (right plot). The violin plots illustrate the distribution shapes for each class, while the central line within the boxplots represents the median ",
+    {
+      "math": "Q"
+    },
+    " value, and the upper and lower lines indicate the interquartile range. The central panel presents matrices of corrected p-values from pairwise statistical comparisons between classes. Each matrix is divided into two triangular regions: the lower-left triangle corresponds to comparisons within the frontal region, and the upper-right triangle corresponds to comparisons within the parietal region. Non-white cells in the matrices indicate statistically significant differences (",
+    {
+      "math": "p < 0.05"
+    },
+    ") between classes. Statistical comparisons were performed using paired Wilcoxon signed-rank tests on participant-level values, with Benjamini–Hochberg FDR correction for multiple comparisons. The rightmost panel shows the corresponding effect size matrices (r-values), allowing interpretation of the magnitude of these differences. Darker shades represent larger effect sizes, with values above 0.5 indicating large effects and values above 0.3 representing medium effects."
+  ],
+  "s9": [
+    "Shannon graph complexity (",
+    {
+      "math": "C_G"
+    },
+    ") for the older-adult cohort in theta (4–8 Hz) by absolute sequence length ",
+    {
+      "math": "L"
+    },
+    ", within fixed serial position ",
+    {
+      "math": "k"
+    },
+    " and relative class. Rows show serial position ",
+    {
+      "math": "k=1\\text{--}6"
+    },
+    ". Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini–Hochberg FDR correction across the analysis (adjusted ",
+    {
+      "math": "p\\geq 0.05"
+    },
+    "). Class 1 is green, Class 2 pale green, Class 3 orange and Class 4 pink. Class 1–Class 4 denote successive quarters of each participant's estimated span."
+  ],
+  "s10": [
+    "Shannon graph complexity (",
+    {
+      "math": "C_G"
+    },
+    ") for the older-adult cohort in alpha (8–13 Hz) by absolute sequence length ",
+    {
+      "math": "L"
+    },
+    ", within fixed serial position ",
+    {
+      "math": "k"
+    },
+    " and relative class. Rows show serial position ",
+    {
+      "math": "k=1\\text{--}6"
+    },
+    ". Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini–Hochberg FDR correction across the analysis (adjusted ",
+    {
+      "math": "p\\geq 0.05"
+    },
+    "). Class 1 is green, Class 2 pale green, Class 3 orange and Class 4 pink. Class 1–Class 4 denote successive quarters of each participant's estimated span."
+  ],
+  "s11": [
+    "Shannon graph complexity (",
+    {
+      "math": "C_G"
+    },
+    ") for the older-adult cohort in low beta (13–20 Hz) by absolute sequence length ",
+    {
+      "math": "L"
+    },
+    ", within fixed serial position ",
+    {
+      "math": "k"
+    },
+    " and relative class. Rows show serial position ",
+    {
+      "math": "k=1\\text{--}6"
+    },
+    ". Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini–Hochberg FDR correction across the analysis (adjusted ",
+    {
+      "math": "p\\geq 0.05"
+    },
+    "). Class 1 is green, Class 2 pale green, Class 3 orange and Class 4 pink. Class 1–Class 4 denote successive quarters of each participant's estimated span."
+  ],
+  "s12": [
+    "Shannon graph complexity (",
+    {
+      "math": "C_G"
+    },
+    ") for the older-adult cohort in high beta (20–30 Hz) by absolute sequence length ",
+    {
+      "math": "L"
+    },
+    ", within fixed serial position ",
+    {
+      "math": "k"
+    },
+    " and relative class. Rows show serial position ",
+    {
+      "math": "k=1\\text{--}6"
+    },
+    ". Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini–Hochberg FDR correction across the analysis (adjusted ",
+    {
+      "math": "p\\geq 0.05"
+    },
+    "). Class 1 is green, Class 2 pale green, Class 3 orange and Class 4 pink. Class 1–Class 4 denote successive quarters of each participant's estimated span."
+  ],
+  "s13": [
+    "Shannon graph complexity (",
+    {
+      "math": "C_G"
+    },
+    ") for the older-adult cohort in gamma (30–60 Hz) by absolute sequence length ",
+    {
+      "math": "L"
+    },
+    ", within fixed serial position ",
+    {
+      "math": "k"
+    },
+    " and relative class. Rows show serial position ",
+    {
+      "math": "k=1\\text{--}6"
+    },
+    ". Frontal panels are left (blue background) and parietal panels are right (lavender). Points are participant means from the encoding epochs included in this analysis. Boxplots display median and interquartile range. Vertical scales are shared within a row and can vary across rows. Sequence lengths were compared within each position and class by paired Wilcoxon tests. No comparison survived Benjamini–Hochberg FDR correction across the analysis (adjusted ",
+    {
+      "math": "p\\geq 0.05"
+    },
+    "). Class 1 is green, Class 2 pale green, Class 3 orange and Class 4 pink. Class 1–Class 4 denote successive quarters of each participant's estimated span."
+  ],
+  "s14": [
+    "Bootstrap stability of theta-band AEC connectivity in the older-adult cohort. Points show participant-level median Spearman correlations over 1,000 resamples. Boxplots show medians and interquartile ranges."
+  ],
+  "s15": [
+    "Comparison of ",
+    {
+      "math": "C_G"
+    },
+    " distributions across relative classes before and after ICA-based artifact correction in the older-adult dataset. Rows correspond to the theta, alpha, low-beta, high-beta, and gamma frequency bands. Columns show frontal (left) and parietal (right) regions. Within each class (Class 1–Class 4), solid violins represent the original preprocessing pipeline, whereas hatched violins represent the ICA-corrected pipeline. White dots indicate medians, and dark vertical lines indicate interquartile ranges. Each distribution contains participant-level values from 60 participants, calculated using epochs originating from successful trials."
+  ],
+  "s16": [
+    "Comparison of paired Wilcoxon signed-rank effect sizes (",
+    {
+      "math": "r"
+    },
+    ") for ",
+    {
+      "math": "C_G"
+    },
+    " between the original and ICA-corrected preprocessing pipelines in the older-adult dataset. Rows are organized by reference class (Class 1–Class 4), with each row displaying comparisons against the remaining three classes. Results are shown for frontal (F) and parietal (P) regions across theta, alpha, low-beta, high-beta, and gamma frequency bands. Solid bars represent the original pipeline, whereas hatched bars represent the ICA-corrected pipeline. Numbers above the bars indicate the corresponding effect sizes. Each comparison includes 60 matched participants, using only epochs originating from successful trials."
+  ]
+}

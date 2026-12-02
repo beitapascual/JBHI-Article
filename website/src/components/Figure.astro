@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Equation from './Equation.astro';
 import { figureLabel, figures, original, route, science } from '../data/figures';
 const { id } = Astro.props;
 const figure = figures[id];
@@ -7,7 +8,6 @@ const { asset } = figure;
 const label = figureLabel(id);
 const title = label + ' · ' + figure.title;
 const captionId = id + '-caption';
-const captionParts = figure.caption.split('C_G');
 const kind = id === 'f1' ? 'Timeline of encoding, retention and response.' : id === 'f2' ? 'Side-by-side diagrams compare span-relative and absolute length labels.'
   : ['s9','s10','s11','s12','s13'].includes(id) ? 'Paired columns of boxplots show frontal and parietal complexity across lengths.'
   : id === 's14' ? 'Boxplots and participant dots show bootstrap correlations for four classes.'
@@ -28,7 +28,7 @@ const notes = figure.fallback
         <img src={science(id + '.webp')} alt={alt} width={asset.previewWidth} height={asset.previewHeight} loading="lazy" decoding="async" />
         <span class="zoom-icon"><Icon name="zoom" size={18} /></span>
       </a>
-      <figcaption id={captionId}>{captionParts.map((part, index) => <Fragment>{index > 0 && <Fragment>C<sub>G</sub></Fragment>}{part}</Fragment>)}</figcaption>
+      <figcaption id={captionId}>{figure.caption.map(part => typeof part === 'string' ? part : <Equation tex={part.math} display={false} />)}</figcaption>
       <div class="asset-actions">
         <a href={science(asset.file)} download><Icon name="download" size={16} /> Download full resolution</a>
         {asset.source && <a href={original(asset.source)}>Original repository file</a>}
