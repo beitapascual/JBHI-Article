@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use the analysis code or supplementary materials, please cite this repository."
+title: "Dynamic EEG functional-connectivity biomarkers of cognitive load: evaluation in two independent cohorts in different age ranges"
+type: software
+authors:
+  - family-names: Pascual-Roa
+    given-names: Beatriz
+  - family-names: Santamaría-Vázquez
+    given-names: Eduardo
+  - family-names: Marcos-Martínez
+    given-names: Diego
+  - family-names: Ruiz-Gálvez
+    given-names: C. Rubén
+  - family-names: Martínez-Cagigal
+    given-names: Víctor
+  - family-names: Hornero
+    given-names: Roberto
+abstract: "Supplementary PDF, figures, tables, statistical workbooks, analysis scripts and companion website source for an EEG functional connectivity study of cognitive load during the Corsi Block-Tapping Test in independent older-adult and young-adult cohorts."
+repository-code: "https://github.com/beitapascual/JBHI-Article"
+url: "https://beitapascual.github.io/JBHI-Article/"
+license: MIT
+keywords:
+  - electroencephalography
+  - cognitive load
+  - functional connectivity
+  - Corsi Block-Tapping Test
+  - Shannon graph complexity

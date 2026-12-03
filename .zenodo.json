@@ -1,0 +1,28 @@
+{
+  "title": "Dynamic EEG functional-connectivity biomarkers of cognitive load: evaluation in two independent cohorts in different age ranges",
+  "description": "<p>Supplementary materials and analysis code for an EEG functional connectivity study of cognitive load during the Corsi Block-Tapping Test in independent older-adult and young-adult cohorts. The archive contains the supplementary PDF, original figures, tables, statistical workbooks, Python analysis scripts and source for the interactive companion website. Access to the original EEG recordings is subject to ethics and data-governance restrictions.</p><p>The MIT license applies only to original analysis and website code. All rights to the scientific materials are reserved. See the LICENSE file in the archive for the licensing scope.</p>",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    { "name": "Pascual-Roa, Beatriz", "affiliation": "University of Valladolid; CIBER-BBN" },
+    { "name": "Santamaría-Vázquez, Eduardo", "affiliation": "University of Valladolid; CIBER-BBN" },
+    { "name": "Marcos-Martínez, Diego", "affiliation": "University of Valladolid; CIBER-BBN" },
+    { "name": "Ruiz-Gálvez, C. Rubén", "affiliation": "University of Valladolid; CIBER-BBN" },
+    { "name": "Martínez-Cagigal, Víctor", "affiliation": "University of Valladolid; CIBER-BBN" },
+    { "name": "Hornero, Roberto", "affiliation": "University of Valladolid; CIBER-BBN" }
+  ],
+  "keywords": [
+    "electroencephalography",
+    "cognitive load",
+    "functional connectivity",
+    "Corsi Block-Tapping Test",
+    "Shannon graph complexity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://beitapascual.github.io/JBHI-Article/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

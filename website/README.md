@@ -1,6 +1,6 @@
 # Research website
 
-An Astro site for *Dynamic and robust EEG functional connectivity biomarkers of cognitive load across age groups*.
+An Astro site for *Dynamic EEG functional-connectivity biomarkers of cognitive load: evaluation in two independent cohorts in different age ranges*.
 
 [Open the public website](https://beitapascual.github.io/JBHI-Article/)
 
@@ -26,3 +26,15 @@ SITE_BASE=/JBHI-Article npm run preview
 ## Deployment and materials
 
 The [GitHub Pages workflow](../.github/workflows/eeg-companion-pages.yml) builds the site when its source or scientific materials change on `main`. See the [supplementary materials guide](docs/materials-guide.md) for scientific descriptions and reporting conventions.
+
+## Rebuild the supplementary PDF
+
+From `website/`, with the Python requirements installed and a TeX distribution that provides `latexmk` and pdfLaTeX, run the following commands. The PDF is written to the temporary build directory.
+
+```sh
+build_dir=$(mktemp -d)
+python3 scripts/supplement_captions.py "$build_dir"
+python3 scripts/supplement_tables.py "$build_dir"
+cd docs
+TEXINPUTS="$build_dir:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$build_dir" supplement.tex
+```

@@ -13,7 +13,7 @@ const citation = study.authors.join(', ') + '. ' + study.title + '. Manuscript.'
     <div class="reading">
       <section class="reading-section" id="citation"><h2>Suggested citation</h2>
         <blockquote class="citation" id="citation-text">{citation}</blockquote>
-        <p>Publication details and an article DOI are unavailable in the supplied sources. When citing a supplementary result, include its figure or table identifier and the corresponding repository file.</p>
+        <p>For the repository citation, use the <a href={study.repository + '/blob/' + study.revision + '/CITATION.cff'}>GitHub citation file</a>. When citing a supplementary result, include its figure or table identifier.</p>
         <button class="button outline" type="button" data-copy hidden><Icon name="file" size={16} /> Copy citation</button><span class="copy-status" role="status"></span>
         <h3>Affiliations</h3><ul class="bullets">{study.affiliations.map(value => <li>{value}</li>)}</ul>
       </section>

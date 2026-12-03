@@ -6,6 +6,7 @@ import MaterialTable from '../components/MaterialTable.astro';
 import study from '../data/study.json';
 import analyses from '../data/analyses.json';
 import { route, science } from '../data/figures';
+const [title, subtitle] = study.title.split(': ');
 const metrics = [['users','81','Participants'],['layers','2','Independent cohorts'],['pulse','5','Frequency bands'],['clock','1 s','Stimulus-aligned EEG']];
 const steps = [
   ['Corsi task','Participants encode and recall visuospatial sequences of increasing length.'],
@@ -19,7 +20,7 @@ const steps = [
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="eyebrow ruled">Research companion</div>
-        <h1>{study.title}<span class="hero-subtitle">Evaluation in two independent cohorts</span></h1>
+        <h1>{title}: <span class="hero-subtitle">{subtitle}</span></h1>
         <p>How does brain connectivity change as visuospatial memory demands approach an individual’s capacity? Explore the evidence from an item-by-item EEG analysis of the Corsi Block-Tapping Test.</p>
         <div class="actions">
           <a href={route('findings/')} class="button primary">Explore main findings</a>
