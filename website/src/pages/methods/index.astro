@@ -16,7 +16,20 @@ const p = methods.pipeline;
   <div class="wrap detail-grid">
     <aside class="toc"><nav aria-label="Methods on this page"><strong>On this page</strong>{methods.navigator.map(([key, label]) => <a href={'#'+key}>{label}</a>)}</nav></aside>
     <div class="reading">
-      <section class="reading-section" id="cohorts"><h2>Cohorts and protocol</h2><p>{p.experiment}</p><DataTable title="Cohort characteristics" heading={['Characteristic', study.cohortLabels.older, study.cohortLabels.young]} rows={study.cohortData} /><Figure id="f1" /></section>
+      <section class="reading-section" id="cohorts">
+        <h2>Cohorts and protocol</h2>
+        <p>{p.experiment}</p>
+        <DataTable title="Cohort characteristics" heading={['Characteristic', study.cohortLabels.older, study.cohortLabels.young]} rows={study.cohortData} />
+        <div id="educational-attainment">
+          <DataTable
+            title="Educational attainment"
+            caption="Values are counts and percentages within each analyzed cohort."
+            heading={['Educational level', 'Older adults (n = 60)', 'Young adults (n = 21)']}
+            rows={study.educationalAttainment}
+          />
+        </div>
+        <Figure id="f1" />
+      </section>
       <section class="reading-section" id="preprocessing"><h2>EEG preprocessing</h2><p>{p.preprocessing}</p><p class="link-group"><a href={route('analyses/epoch-distribution/')}>Epoch counts by participant, class and length</a><a href={route('analyses/ica-sensitivity/')}>ICA sensitivity</a></p></section>
       <section class="reading-section" id="capacity">
         <h2>Capacity normalization</h2><p>{p.capacity}</p>
