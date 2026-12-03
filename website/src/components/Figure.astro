@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
-import Equation from './Equation.astro';
-import { figureLabel, figures, original, route, science } from '../data/figures';
+import MaterialCaption from './MaterialCaption.astro';
+import { figureLabel, figures, original, route, science, supplementObject } from '../data/figures';
 const { id } = Astro.props;
 const figure = figures[id];
 const { asset } = figure;
@@ -28,8 +28,9 @@ const notes = figure.fallback
         <img src={science(id + '.webp')} alt={alt} width={asset.previewWidth} height={asset.previewHeight} loading="lazy" decoding="async" />
         <span class="zoom-icon"><Icon name="zoom" size={18} /></span>
       </a>
-      <figcaption id={captionId}>{figure.caption.map(part => typeof part === 'string' ? part : <Equation tex={part.math} display={false} />)}</figcaption>
+      <figcaption id={captionId}><MaterialCaption {id} /></figcaption>
       <div class="asset-actions">
+        <a href={supplementObject(id)}>Supplementary PDF</a>
         <a href={science(asset.file)} download><Icon name="download" size={16} /> Download full resolution</a>
         {asset.source && <a href={original(asset.source)}>Original repository file</a>}
       </div>

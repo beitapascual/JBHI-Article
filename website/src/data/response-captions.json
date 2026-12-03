@@ -1,36 +1,82 @@
 {
+  "f1": [
+    "Snapshot of the digital Corsi Block-Tapping Test. The sequence proceeds from encoding of successive illuminated blocks to a short retention period and then to a response phase, when participants reproduce the order. Only stimulus-aligned encoding epochs entered the main EEG analysis."
+  ],
+  "f2": [
+    "Illustrative Corsi span S = 8 with absolute sequence lengths L = 2–8. The proposed method (P, upper row for each L) uses four capacity-normalized classes across serial positions. The conventional method (C, lower rows) uses one length-based class per sequence, with grayscale indicating the sequence-length class. Class 1 is green, Class 2 pale green, Class 3 orange and Class 4 pink. Class 1–Class 4 denote successive quarters of each participant’s estimated span."
+  ],
   "f3": [
-    "Shannon graph complexity across Class 1–Class 4 for successful trials in the older-adult cohort (",
+    "Shannon graph complexity (",
     {
-      "math": "N=60"
+      "math": "C_G"
     },
-    "). Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    ") across relative classes during successful trials in the older-adult dataset. Rows correspond to the five frequency bands (",
+    {
+      "math": "\\theta"
+    },
+    ", ",
+    {
+      "math": "\\alpha"
+    },
+    ", L",
+    {
+      "math": "\\beta"
+    },
+    ", H",
+    {
+      "math": "\\beta"
+    },
+    ", and ",
+    {
+      "math": "\\gamma"
+    },
+    "). The left panels show frontal and parietal participant distributions using violin plots and overlaid boxplots. The central matrices present FDR-adjusted ",
     {
       "math": "p"
     },
-    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    " values for pairwise comparisons between relative classes, and the right matrices show the corresponding unsigned effect sizes (",
     {
       "math": "r"
     },
-    ". Frontal results are below the diagonal and parietal results above it."
+    "). Frontal results are shown below the diagonal and parietal results above it."
   ],
   "f4": [
-    "Shannon graph complexity across Class 1–Class 4 for successful trials in the young-adult cohort (",
+    "Shannon graph complexity (",
     {
-      "math": "N=21"
+      "math": "C_G"
     },
-    "). Rows show theta, alpha, low beta, high beta and gamma. The left panels show frontal and parietal participant distributions. The center matrices show FDR-adjusted ",
+    ") across relative classes during successful trials in the young-adult dataset. Rows correspond to the five frequency bands (",
+    {
+      "math": "\\theta"
+    },
+    ", ",
+    {
+      "math": "\\alpha"
+    },
+    ", L",
+    {
+      "math": "\\beta"
+    },
+    ", H",
+    {
+      "math": "\\beta"
+    },
+    ", and ",
+    {
+      "math": "\\gamma"
+    },
+    "). The left panels show frontal and parietal participant distributions using violin plots and overlaid boxplots. The central matrices present FDR-adjusted ",
     {
       "math": "p"
     },
-    " values for paired Wilcoxon tests and the right matrices show unsigned effect sizes ",
+    " values for pairwise comparisons between relative classes, and the right matrices show the corresponding unsigned effect sizes (",
     {
       "math": "r"
     },
-    ". Frontal results are below the diagonal and parietal results above it."
+    "). Frontal results are shown below the diagonal and parietal results above it."
   ],
   "f5": [
-    "Graph metrics across relative classes in the older-adult dataset: ",
+    "Graph metrics across relative classes during successful trials in the older-adult dataset: ",
     {
       "math": "Q"
     },
@@ -73,7 +119,7 @@
     "), with four boxplot pairs per band (frontal: blue; parietal: purple)."
   ],
   "f6": [
-    "Graph metrics across relative classes in the young-adult dataset: ",
+    "Graph metrics across relative classes during successful trials in the young-adult dataset: ",
     {
       "math": "Q"
     },
@@ -338,5 +384,73 @@
       "math": "C_G"
     },
     " between the original and ICA-corrected preprocessing pipelines in the older-adult dataset. Rows are organized by reference class (Class 1–Class 4), with each row displaying comparisons against the remaining three classes. Results are shown for frontal (F) and parietal (P) regions across theta, alpha, low-beta, high-beta, and gamma frequency bands. Solid bars represent the original pipeline, whereas hatched bars represent the ICA-corrected pipeline. Numbers above the bars indicate the corresponding effect sizes. Each comparison includes 60 matched participants, using only epochs originating from successful trials."
+  ],
+  "table-1": [
+    "Characteristics of the EEG databases"
+  ],
+  "table-2": [
+    "Relative class distribution according to Corsi Span (",
+    {
+      "math": "S"
+    },
+    ")."
+  ],
+  "table-s1": [
+    "Epoch counts per participant, relative class and sequence length ",
+    {
+      "math": "L"
+    },
+    " in the older-adult cohort."
+  ],
+  "table-s2": [
+    "Epoch counts per participant, relative class and sequence length ",
+    {
+      "math": "L"
+    },
+    " in the young-adult cohort."
+  ],
+  "table-s3": [
+    "Epoch counts by relative class and sequence length ",
+    {
+      "math": "L"
+    },
+    " in the older-adult cohort, summed across participants."
+  ],
+  "table-s4": [
+    "Epoch counts by relative class and sequence length ",
+    {
+      "math": "L"
+    },
+    " in the young-adult cohort, summed across participants."
+  ],
+  "table-s5": [
+    "Comparison of epoch rejection rates across relative classes in the older-adult dataset before and after ICA correction. Values represent the mean ",
+    {
+      "math": "\\pm"
+    },
+    " standard deviation of participant-level rejection percentages (",
+    {
+      "math": "N=60"
+    },
+    "). This table summarizes selected results from ",
+    {
+      "href": "https://github.com/beitapascual/JBHI-Article/blob/main/materials/Table.S5.xlsx",
+      "text": "Table.S5.xlsx"
+    },
+    ", which provides the complete participant-level rejection statistics."
+  ],
+  "table-s6": [
+    "Summary of the ICA-based artifact characterization in the older-adult dataset. Independent components were automatically classified using ICLabel, and components assigned to the Eye or Muscle categories with a probability of at least 0.80 were removed. This table summarizes selected results from ",
+    {
+      "href": "https://github.com/beitapascual/JBHI-Article/blob/main/materials/Table.S6.xlsx",
+      "text": "Table.S6.xlsx"
+    },
+    ", which provides the detailed record-level ICA characterization."
+  ],
+  "table-s7": [
+    "Trial outcome by relative class in both cohorts. Counts include encoding epochs that passed artifact rejection. The percentage is the share of those epochs from successful trials within each cohort and class."
+  ],
+  "table-s8": [
+    "Educational attainment by cohort. Values are counts and percentages within each analyzed cohort."
   ]
 }

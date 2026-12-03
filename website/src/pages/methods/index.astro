@@ -3,6 +3,7 @@ import Site from '../../layouts/Site.astro';
 import PageHead from '../../components/PageHead.astro';
 import Figure from '../../components/Figure.astro';
 import DataTable from '../../components/DataTable.astro';
+import MaterialTable from '../../components/MaterialTable.astro';
 import Equation from '../../components/Equation.astro';
 import GraphMetricFormulas from '../../components/GraphMetricFormulas.astro';
 import Callout from '../../components/Callout.astro';
@@ -17,18 +18,14 @@ const p = methods.pipeline;
     <aside class="toc"><nav aria-label="Methods on this page"><strong>On this page</strong>{methods.navigator.map(([key, label]) => <a href={'#'+key}>{label}</a>)}</nav></aside>
     <div class="reading">
       <section class="reading-section" id="cohorts">
-        <h2>Cohorts and protocol</h2>
-        <p>{p.experiment}</p>
-        <DataTable title="Cohort characteristics" heading={['Characteristic', study.cohortLabels.older, study.cohortLabels.young]} rows={study.cohortData} />
-        <div id="educational-attainment">
-          <DataTable
-            title="Educational attainment"
-            caption="Values are counts and percentages within each analyzed cohort."
-            heading={['Educational level', 'Older adults (n = 60)', 'Young adults (n = 21)']}
-            rows={study.educationalAttainment}
-          />
-        </div>
+        <h2>Cohorts and protocol</h2><p>{p.experiment}</p>
+        <MaterialTable id="table-1" />
+        <DataTable title="Acquisition and task settings" heading={['Characteristic', study.cohortLabels.older, study.cohortLabels.young]} rows={study.cohortData.slice(7)} />
         <Figure id="f1" />
+      </section>
+      <section class="reading-section" id="educational-attainment">
+        <h2>Educational attainment</h2>
+        <MaterialTable id="table-s8" />
       </section>
       <section class="reading-section" id="preprocessing"><h2>EEG preprocessing</h2><p>{p.preprocessing}</p><p class="link-group"><a href={route('analyses/epoch-distribution/')}>Epoch counts by participant, class and length</a><a href={route('analyses/ica-sensitivity/')}>ICA sensitivity</a></p></section>
       <section class="reading-section" id="capacity">
@@ -43,6 +40,7 @@ const p = methods.pipeline;
           </ol>
           <a href={route('analyses/sequence-length/')}>Sequence length at fixed position</a>
         </div>
+        <MaterialTable id="table-2" />
         <Figure id="f2" />
       </section>
       <section class="reading-section" id="connectivity"><h2>Functional connectivity</h2><p>{p.aec}</p><p>{p.regions}</p><p><a href={route('analyses/bootstrap-stability/')}>Bootstrap evaluation of averaged theta connectivity</a></p></section>

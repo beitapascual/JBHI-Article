@@ -1,0 +1,34 @@
+---
+import DataTable from './DataTable.astro';
+import Icon from './Icon.astro';
+import MaterialCaption from './MaterialCaption.astro';
+import ParticipantEpochTable from './ParticipantEpochTable.astro';
+import { original, science, supplementObject, tableLabel, tableNotes, tables } from '../data/figures';
+
+const { id } = Astro.props;
+const { title } = tableNotes[id];
+const { heading, rows, file, source } = tables[id];
+---
+<section class="table-block" id={id}>
+  <span class="eyebrow">{tableLabel(id)}</span>
+  {['table-s1', 'table-s2'].includes(id)
+    ? <ParticipantEpochTable {title} rows={rows!}>
+        <MaterialCaption slot="caption" {id} />
+      </ParticipantEpochTable>
+    : <DataTable {title} heading={heading!} rows={rows!} highlightClasses={['table-s3', 'table-s4', 'table-s7'].includes(id)}>
+        <MaterialCaption slot="caption" {id} />
+      </DataTable>}
+  {id === 'table-1' && (
+    <ul class="table-notes">
+      <li>N = number of participants included in the analysis.</li>
+      <li>Number of successful trials relative to the total number of trials, with the corresponding percentage in parentheses.</li>
+      <li>Mean number of items correctly recalled per trial in the Corsi Block-Tapping Test, reflecting average visuospatial memory span.</li>
+    </ul>
+  )}
+  {id === 'table-2' && <p>Class order: Class 1, Class 2, Class 3, Class 4.</p>}
+  <div class="asset-actions">
+    <a href={supplementObject(id)}>Supplementary PDF</a>
+    <a href={science(file)} download><Icon name="download" size={16} /> Download {file.split('.').pop()?.toUpperCase()}</a>
+    <a href={original(source)}>Repository file</a>
+  </div>
+</section>

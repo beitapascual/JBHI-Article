@@ -1,0 +1,8 @@
+---
+import Equation from './Equation.astro';
+import { captions } from '../data/figures';
+const { id } = Astro.props;
+---
+{captions[id].map(part => typeof part === 'string' ? part
+  : 'math' in part ? <Equation tex={part.math} display={false} />
+  : <a href={part.href}><code>{part.text}</code></a>)}

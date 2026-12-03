@@ -1,4 +1,5 @@
 {
+  "methods": ["f1", "f2", "table-1", "table-2", "table-s8"],
   "figures": {
     "f1": {
       "source": "materials/Fig.1.jpg",
@@ -90,6 +91,14 @@
     }
   },
   "tables": {
+    "table-1": {
+      "source": "materials/Table.1.csv",
+      "file": "table-1.csv"
+    },
+    "table-2": {
+      "source": "materials/Table.2.csv",
+      "file": "table-2.csv"
+    },
     "table-s1": {
       "source": "materials/Table.S1.csv",
       "file": "table-s1.csv"
@@ -121,6 +130,10 @@
     "table-s7": {
       "source": "materials/Table.S7.csv",
       "file": "table-s7.csv"
+    },
+    "table-s8": {
+      "source": "materials/Table.S8.csv",
+      "file": "table-s8.csv"
     }
   }
 }

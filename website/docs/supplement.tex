@@ -13,13 +13,15 @@
 \graphicspath{{../../materials/}}
 \newcommand{\site}[2]{\href{https://beitapascual.github.io/JBHI-Article/#1}{#2}}
 \newcommand{\analysissection}[2]{\Needspace{.39\textheight}\section{#1}\hypertarget{analysis-#2}{}}
-\input{figure-captions}
+\input{material-captions}
 \newcommand{\studyfigure}[3]{
   \begin{figure}[H]
     \centering
+    \raisebox{.01pt}[0pt][0pt]{\hypertarget{#2}{}}\par
     \includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{#1}
-    \caption{\figurecaption{#2}}
+    \caption{\materialcaption{#2}}
     \label{#3}
+    \par\smallskip{\footnotesize\materialweb{#2}}
   \end{figure}
 }
 \newcommand{\suppfigure}[2]{\studyfigure{Fig.S#1.png}{s#1}{#2}}
@@ -113,15 +115,19 @@ C. Rubén Ruiz-Gálvez, Víctor Martínez-Cagigal and Roberto Hornero}
 \paragraph{Results and interpretation.} Rejection rates were similar under the two pipelines (Table~\ref{tab:rejection}). For Class~4 the mean rate was 42.60\% before ICA and 42.85\% after ICA. In total, 444 components were removed across 357 of 1,043 recordings (34.2\%, Table~\ref{tab:ica}). The class-related distributions of \(C_G\) were similar, and all 60 contrasts survived FDR correction with either pipeline (Figs.~\ref{fig:ica-distributions} and~\ref{fig:ica-effects}). For the gamma Class~4--Class~1 contrast, \(r\) shifted from 0.860 to 0.853 frontally and from 0.863 to 0.869 parietally. The pattern was robust to removing the components identified by ICLabel. Those counts quantify automatic classifications and removals. Assessing residual ocular or muscular activity directly would require independent recordings. The \site{analyses/ica-sensitivity/}{online ICA sensitivity analysis} provides the full workbooks and paired contrasts.
 \begin{table}[H]
 \centering
-\caption{Epoch rejection by class before and after ICA, mean percent $\pm$ sample SD across 60 participants.}
+\hypertarget{table-s5}{}\par
+\caption{\materialcaption{table-s5}}
 \label{tab:rejection}
 \input{ica-rejection}
+\par\smallskip{\footnotesize\materialweb{table-s5}}
 \end{table}
 \begin{table}[H]
 \centering
-\caption{ICLabel component removals. A recording may contain components in both categories.}
+\hypertarget{table-s6}{}\par
+\caption{\materialcaption{table-s6}}
 \label{tab:ica}
 \input{ica-components}
+\par\smallskip{\footnotesize\materialweb{table-s6}}
 \end{table}
 \suppfigure{15}{fig:ica-distributions}
 \suppfigure{16}{fig:ica-effects}
@@ -136,25 +142,23 @@ C. Rubén Ruiz-Gálvez, Víctor Martínez-Cagigal and Roberto Hornero}
 
 \input{trial-outcome}
 
-\clearpage
 \analysissection{Educational attainment}{educational-attainment}
-Educational attainment was recorded in both cohorts. Table~\ref{tab:educational-attainment}
+\noindent Educational attainment was recorded in both cohorts. Table~S8
 reports the distribution for the participants included in the EEG analyses.
-See the \site{methods/\#educational-attainment}{online table}.
+\input{education}
 
-\begin{table}[H]
-\centering
-\caption{Educational attainment by cohort. Values are counts and percentages within each analyzed cohort.}
-\label{tab:educational-attainment}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Educational level & Older adults ($n=60$) & Young adults ($n=21$) \\
-\midrule
-Primary education (level 1) & 15 (25.0\%) & 0 (0.0\%) \\
-Secondary education (level 2) & 17 (28.3\%) & 0 (0.0\%) \\
-Higher education (level 3) & 28 (46.7\%) & 21 (100.0\%) \\
-\bottomrule
-\end{tabular}
-\end{table}
+\clearpage
+\section{Manuscript tables and task figures}
+\begingroup
+\renewcommand{\thetable}{\Roman{table}}
+\setcounter{table}{0}
+\input{manuscript-tables}
+\endgroup
+\begingroup
+\renewcommand{\thefigure}{\arabic{figure}}
+\setcounter{figure}{0}
+\studyfigure{Fig.1.jpg}{f1}{fig:task}
+\studyfigure{Fig.2.jpg}{f2}{fig:assignment}
+\endgroup
 
 \end{document}

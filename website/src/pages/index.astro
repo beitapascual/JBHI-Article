@@ -2,7 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import AnalysisCard from '../components/AnalysisCard.astro';
-import DataTable from '../components/DataTable.astro';
+import MaterialTable from '../components/MaterialTable.astro';
 import study from '../data/study.json';
 import analyses from '../data/analyses.json';
 import { route, science } from '../data/figures';
@@ -65,7 +65,7 @@ const steps = [
       <ol class="steps">
         {steps.map(([title, description], index) => <li><span aria-hidden="true">{index + 1}</span><h3>{title}</h3><p>{description}</p></li>)}
       </ol>
-      <DataTable title="Cohort characteristics" caption="The cohorts used different acquisition setups and task progression rules." heading={['Characteristic', study.cohortLabels.older, study.cohortLabels.young]} rows={study.cohortData.slice(0,7)} />
+      <MaterialTable id="table-1" />
     </div>
   </section>
   <section class="wrap section">

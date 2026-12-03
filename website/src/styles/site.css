@@ -171,7 +171,7 @@ figcaption { padding: .85rem 1rem .2rem; color: #425850; font-size: .93rem; }
 .table-scroll { overflow-x: auto; background: #fff; margin-block: 1.15rem; border: 1px solid var(--line); border-radius: .5rem; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; font-variant-numeric: tabular-nums; }
 caption { text-align: left; padding: .75rem 1rem; color: var(--ink); font-weight: 700; }
-caption span { display: block; margin-top: .2rem; color: var(--muted); font-size: .9rem; font-weight: 400; }
+caption .caption-note { display: block; margin-top: .2rem; color: var(--muted); font-size: .9rem; font-weight: 400; }
 thead { background: #eaf3e9; color: #294a3d; }
 th, td { padding: .59rem .9rem; border-bottom: 1px solid #e6ede5; }
 thead th { white-space: normal; vertical-align: bottom; }

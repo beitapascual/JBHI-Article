@@ -11,7 +11,7 @@ const relativeClassColumn = highlightClasses ? heading.indexOf('Relative class')
 ---
 <div class="table-scroll" tabindex="0" role="region" aria-label={title}>
   <table>
-    <caption>{title}{caption && <span>{caption}</span>}</caption>
+    <caption><slot name="caption">{title}{caption && <span class="caption-note">{caption}</span>}</slot></caption>
     <thead><tr>{heading.map((value, index) => <th scope="col" data-class={classes[index]}>{value}</th>)}</tr></thead>
     <tbody>{rows.map(([rowTitle, ...cells]) => (
       <tr>

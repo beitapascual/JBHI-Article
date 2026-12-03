@@ -1,11 +1,10 @@
 ---
 interface Props {
   title: string;
-  caption: string;
   rows: (string | number | null)[][];
 }
 
-const { title, caption, rows } = Astro.props;
+const { title, rows } = Astro.props;
 const lengths = [...new Set(rows.map(row => Number(row[1])))].sort((a, b) => a - b);
 const participants = new Map<string, Map<number, (string | number | null)[]>>();
 for (const [participant, length, ...counts] of rows) {
@@ -18,7 +17,7 @@ const classes = [1, 2, 3, 4];
 ---
 <div class="table-scroll epoch-counts" tabindex="0" role="region" aria-label={title}>
   <table>
-    <caption><strong>{title}</strong><br />{caption}</caption>
+    <caption><slot name="caption">{title}</slot></caption>
     <colgroup span="1"></colgroup>
     {lengths.map(() => <colgroup span="4"></colgroup>)}
     <thead>

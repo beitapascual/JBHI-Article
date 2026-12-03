@@ -6,10 +6,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from openpyxl import load_workbook
+from supplement_captions import LATEX_TEXT
 
 
 MATERIALS = Path(__file__).resolve().parents[2] / "materials"
-COHORTS = ("older-adult", "young-adult")
 CLASS_COLORS = ("one", "two", "three", "four")
 
 
@@ -33,16 +33,17 @@ def participant_table(number):
         for _ in lengths
         for index, color in enumerate(CLASS_COLORS, 1)
     ) + r" \\"
-    cohort = COHORTS[number - 1]
     chunks = [
         r"\begin{landscape}",
+        rf"\pdfdest name {{table-s{number}}} fit\relax",
         r"\begingroup",
         r"\footnotesize",
         r"\setlength{\tabcolsep}{0.28mm}",
         r"\renewcommand{\arraystretch}{1.1}",
         rf"\begin{{longtable}}{{{columns}}}",
-        rf"\caption{{Epoch counts per participant, class and sequence length in the {cohort} cohort.}}"
+        rf"\caption{{\materialcaption{{table-s{number}}}}}"
         rf"\label{{tab:participant-epochs-{number}}} \\",
+        rf"\multicolumn{{{1 + 4 * len(lengths)}}}{{c}}{{\footnotesize\materialweb{{table-s{number}}}}} \\",
         r"\toprule",
         header, class_header, r"\midrule", r"\endfirsthead",
         rf"\multicolumn{{{1 + 4 * len(lengths)}}}{{l}}{{Table \thetable\ (continued)}} \\",
@@ -62,7 +63,6 @@ def participant_table(number):
 
 
 def summary_table(number):
-    cohort = COHORTS[number - 3]
     class_columns = "".join(rf">{{\columncolor{{class{color}}}}}r" for color in CLASS_COLORS)
     rows = []
     for length, *counts in read_table(number):
@@ -73,7 +73,8 @@ def summary_table(number):
     return "\n".join([
         r"\begin{table}[H]",
         r"\centering",
-        rf"\caption{{Epoch counts by class and sequence length in the {cohort} cohort, summed across participants.}}",
+        rf"\hypertarget{{table-s{number}}}{{}}\par",
+        rf"\caption{{\materialcaption{{table-s{number}}}}}",
         rf"\label{{tab:aggregate-epochs-{number}}}",
         rf"\begin{{tabular}}{{r{class_columns}r}}",
         r"\toprule",
@@ -82,6 +83,7 @@ def summary_table(number):
         *rows,
         r"\bottomrule",
         r"\end{tabular}",
+        rf"\par\smallskip{{\footnotesize\materialweb{{table-s{number}}}}}",
         r"\end{table}",
     ])
 
@@ -102,7 +104,8 @@ def trial_outcome_table():
     return "\n".join([
         r"\begin{table}[H]",
         r"\centering",
-        r"\caption{Trial outcome by relative class in both cohorts. Counts include encoding epochs that passed artifact rejection. The percentage is the share of those epochs from successful trials within each cohort and class.}",
+        r"\hypertarget{table-s7}{}\par",
+        r"\caption{\materialcaption{table-s7}}",
         r"\label{tab:trial-outcome}",
         r"\small",
         r"\begin{tabular}{@{}llrrrr@{}}",
@@ -112,6 +115,7 @@ def trial_outcome_table():
         *rows,
         r"\bottomrule",
         r"\end{tabular}",
+        r"\par\smallskip{\footnotesize\materialweb{table-s7}}",
         r"\end{table}",
     ])
 
@@ -145,6 +149,35 @@ def ica_components():
     return "\n".join(rows)
 
 
+def addendum_table(number, columns, notes=()):
+    filename = f"Table.{number}.csv"
+    key = f"table-{number.lower()}"
+    with (MATERIALS / filename).open(encoding="utf-8", newline="") as source:
+        header, *data = csv.reader(source, delimiter=";")
+
+    def row(values):
+        cells = (value.translate(LATEX_TEXT).replace("±", r"\(\pm\)").replace("→", r"\(\to\)") for value in values)
+        return " & ".join(cells) + r" \\"
+
+    return "\n".join([
+        r"\begin{table}[H]",
+        r"\centering",
+        rf"\hypertarget{{{key}}}{{}}\par",
+        rf"\caption{{\materialcaption{{{key}}}}}",
+        r"\small",
+        rf"\begin{{tabular}}{{@{{}}{columns}@{{}}}}",
+        r"\toprule",
+        row(header),
+        r"\midrule",
+        *(row(values) for values in data),
+        r"\bottomrule",
+        r"\end{tabular}",
+        *(rf"\par\footnotesize {note}" for note in notes),
+        rf"\par\smallskip{{\footnotesize\materialweb{{{key}}}}}",
+        r"\end{table}",
+    ])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -156,6 +189,15 @@ def main():
         table = participant_table(number) if number <= 2 else summary_table(number)
         (args.output / f"epoch-table-s{number}.tex").write_text(table + "\n", encoding="utf-8")
     (args.output / "trial-outcome.tex").write_text(trial_outcome_table() + "\n", encoding="utf-8")
+    (args.output / "education.tex").write_text(addendum_table("S8", "lrr") + "\n", encoding="utf-8")
+    cohort_notes = (
+        "N = number of participants included in the analysis.",
+        "Number of successful trials relative to the total number of trials, with the corresponding percentage in parentheses.",
+        "Mean number of items correctly recalled per trial in the Corsi Block-Tapping Test, reflecting average visuospatial memory span.",
+    )
+    manuscript = (addendum_table("1", "lcc", cohort_notes),
+                  addendum_table("2", "lcl", ("Class order: Class 1, Class 2, Class 3, Class 4.",)))
+    (args.output / "manuscript-tables.tex").write_text("\n\n".join(manuscript) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

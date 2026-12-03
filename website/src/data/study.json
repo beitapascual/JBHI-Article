@@ -18,11 +18,6 @@
     ["Acquisition reference", "Right mastoid", "Right earlobe"],
     ["Task start / maximum length", "2 / 9 items", "4 / 9 items"]
   ],
-  "educationalAttainment": [
-    ["Primary education (level 1)", "15 (25.0%)", "0 (0.0%)"],
-    ["Secondary education (level 2)", "17 (28.3%)", "0 (0.0%)"],
-    ["Higher education (level 3)", "28 (46.7%)", "21 (100.0%)"]
-  ],
   "findings": [
     {
       "id": "older",
